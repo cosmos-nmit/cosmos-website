@@ -10,17 +10,17 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
+    "@astrojs/react": "^6.0.6",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/vercel": "^11.0.22",
+    "@astrojs/vercel": "^10.0.8",
     "@portabletext/to-html": "^6.0.0",
     "@sanity/astro": "^4.1.1",
     "@sanity/client": "^8.17.0",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^6.25.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^6.4.8",
     "gsap": "^3.12.5",
     "lenis": "^1.1.13",
     "react": "^19.3.1",
@@ -36,6 +36,10 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "vite": "7.3.8"
   }
 }

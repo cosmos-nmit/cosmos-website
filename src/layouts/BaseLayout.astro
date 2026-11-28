@@ -1,0 +1,87 @@
+---
+/* Every public page uses this layout: SEO/OG/Twitter meta, Organization JSON-LD,
+   theme set before first paint, fonts, header/footer and the shared motion runtime. */
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getSettings, imgUrl } from '@/lib/content';
+
+interface Props {
+  title?: string;            // page title; "· Team COSMOS" is appended
+  description?: string;
+  image?: string;            // absolute or root-relative OG image URL
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  publishedTime?: string;
+}
+const s = await getSettings();
+const { title, description = s.description, type = 'website', noindex = false, jsonLd, publishedTime } = Astro.props;
+const fullTitle = title ? `${title} · Team COSMOS` : `Team COSMOS · NMIT Space Robotics Society`;
+const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(Astro.props.image ?? (s.ogImage ? imgUrl(s.ogImage, 1200) : '/og-default.png'), site).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Team COSMOS',
+  alternateName: 'NMIT Space Robotics Society',
+  url: site.href,
+  logo: new URL('/icon-512.png', site).href,
+  email: s.email,
+  sameAs: [s.instagram, s.linkedin],
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Nitte Meenakshi Institute of Technology', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' } },
+};
+const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121133" media="(prefers-color-scheme: dark)">
+  <script is:inline>(function(){var t='light';try{t=localStorage.getItem('cosmos-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content="Team COSMOS">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {publishedTime && <meta property="article:published_time" content={publishedTime}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Team COSMOS · Mission Log" href="/rss.xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <script>import '@/scripts/runtime';</script>
+</body>
+</html>

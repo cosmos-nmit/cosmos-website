@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Tailwind v4 theme mapped onto the COSMOS tokens, so utilities such as
+   bg-bg, text-ink, border-line, font-mono and text-signal follow the active theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
+  --color-navy: var(--navy-700);
+  --color-mars: var(--mars-500);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-plate: var(--plate-bg);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --font-mono: var(--f-mono);
+  --radius-pill: 999px;
+  --ease-out-expo: var(--ease-out);
+}
+
+/* Tailwind preflight resets headings and lists; restore our defaults. */
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 400; }
+}
+
+/* Rich text (blog posts, competition write-ups) */
+.prose-cosmos { font-size: var(--fs-lg); line-height: 1.7; color: var(--ink); max-width: 68ch; }
+.prose-cosmos > * + * { margin-top: 1.1em; }
+.prose-cosmos h2 { font-size: var(--fs-xl); margin-top: 2.2em; scroll-margin-top: 96px; }
+.prose-cosmos h3 { font-size: var(--fs-lg); font-weight: 500; margin-top: 1.8em; scroll-margin-top: 96px; }
+.prose-cosmos p { margin: 0; }
+.prose-cosmos a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .2em; }
+.prose-cosmos ul, .prose-cosmos ol { padding-left: 1.3em; }
+.prose-cosmos ul { list-style: disc; } .prose-cosmos ol { list-style: decimal; }
+.prose-cosmos li + li { margin-top: .35em; }
+.prose-cosmos blockquote { border-left: 2px solid var(--signal); padding-left: 1em; font-family: var(--f-display); font-weight: 300; font-size: var(--fs-xl); line-height: 1.3; color: var(--ink); }
+.prose-cosmos code { font-family: var(--f-mono); font-size: .88em; background: var(--bg-alt); padding: .1em .35em; border-radius: var(--r-1); }
+.prose-cosmos pre { background: var(--plate-bg); color: var(--plate-ink); padding: var(--s-5); border-radius: var(--r-2); overflow-x: auto; font-size: var(--fs-sm); line-height: 1.6; }
+.prose-cosmos pre code { background: none; padding: 0; color: inherit; }
+.prose-cosmos figure img { width: 100%; height: auto; border-radius: var(--r-1); }
+.prose-cosmos figcaption { font: 400 var(--fs-xs) var(--f-mono); color: var(--ink-2); margin-top: var(--s-2); letter-spacing: .04em; }
+.prose-cosmos .embed { position: relative; aspect-ratio: 16 / 9; }
+.prose-cosmos .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--r-1); }

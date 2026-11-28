@@ -1,0 +1,34 @@
+---
+/* Site header: brand, primary nav, theme toggle, mobile menu. Current page gets aria-current. */
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+export const NAV = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/team', label: 'Team' },
+  { href: '/isdc-2027', label: "ISDC'27" },
+  { href: '/competitions', label: 'Competitions' },
+  { href: '/events', label: 'Events' },
+  { href: '/blog', label: 'Mission Log' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/sponsors', label: 'Sponsors' },
+  { href: '/join', label: 'Join' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><img src="/media/brand/cosmos-logo-256.png" alt="" width="34" height="34"><span>COSMOS</span><span class="sr-only">, home</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="theme-ic-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="theme-ic-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
