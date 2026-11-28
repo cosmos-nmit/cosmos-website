@@ -1,4 +1,4 @@
-# Team COSMOS website: `site/`
+# Team COSMOS website
 
 Astro 6, TypeScript, Tailwind 4, GSAP, Lenis and Three.js. Content comes from Sanity, edited at `/admin`, and the site is hosted on Vercel.
 
@@ -7,7 +7,6 @@ Astro 6, TypeScript, Tailwind 4, GSAP, Lenis and Three.js. Content comes from Sa
 You need Node.js 22.12 or later.
 
 ```bash
-cd site
 npm install
 npm run dev          # http://localhost:4321
 npm run build        # type-check + production build
@@ -39,7 +38,7 @@ Without Sanity credentials the site uses the seed content in `src/content/seed/`
 ## 3. Deploy on Vercel
 
 1. **Import the repo.** In Vercel, choose **Add New → Project** and import `cosmos-nmit/cosmos-website`.
-   - **Root Directory:** `site`. The framework is detected as Astro.
+   - **Root Directory:** leave it empty (the repo root). The framework is detected as Astro.
    - **Environment variables:** the ones from step 2, plus `SANITY_API_WRITE_TOKEN` if you use the form.
 2. **Add your domain.** Go to **Settings → Domains**, add the domain, and follow the DNS instructions. Then set `PUBLIC_SITE_URL` to it and redeploy.
 3. **Auto-publish when content changes.**
@@ -63,7 +62,7 @@ Without Sanity credentials the site uses the seed content in `src/content/seed/`
 | `src/lib/sanity/queries.ts` | GROQ queries |
 | `sanity/schemas/` | CMS schemas (what editors see in `/admin`) |
 | `sanity.config.ts` | Studio setup: desk structure, roles, theme |
-| `src/styles/base.css` | Design tokens. See `../docs/design-system.md` |
+| `src/styles/base.css` | Design tokens and motion timings (CSS custom properties) |
 | `src/scripts/runtime.ts` | Shared motion runtime (Lenis, reveals, theme, capability checks) |
 | `src/content/seed/drone.ts` | Drone specs, missions and the 21-week timeline. Update `currentWeek` as the build advances |
 
