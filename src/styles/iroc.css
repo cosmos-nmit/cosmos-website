@@ -1,0 +1,135 @@
+/* IRoC-U 2026 · ASCEND page. Builds on isdc.css (imported first by the page): hero, scene, schematics,
+   datasheet, Gantt, comms table and CTA come from there; this file adds what is ASCEND-specific. */
+
+/* ---------- Hero ---------- */
+.dh__line { font: 300 var(--fs-xl)/1.3 var(--f-display); color: var(--ink); letter-spacing: -.01em; max-width: 34ch; margin-bottom: var(--s-4); }
+.dh__intro { color: var(--ink-2); max-width: 62ch; }
+
+/* ---------- Breakdown fallback: hairline plan + side elevation ---------- */
+.diag-wrap { position: relative; width: 100%; max-width: 1040px; max-height: 100%; aspect-ratio: 960 / 560; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2); }
+.diag { width: 100%; height: 100%; display: block; }
+.diag * { vector-effect: non-scaling-stroke; }
+.diag text { font: 400 11px var(--f-mono); letter-spacing: .06em; fill: var(--ink-2); }
+.diag .dg-k { fill: var(--ink); font-weight: 500; }
+.diag .dg-axis { stroke: var(--line); stroke-dasharray: 4 6; }
+.diag .dg-prop { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 5; }
+.diag .dg-fill { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+.diag .dg-strong { fill: var(--bg-alt); }
+.diag .dg-line { fill: none; stroke: var(--ink); stroke-width: 1; }
+.diag .dg-dark { fill: var(--ink); stroke: var(--ink); }
+.diag .dg-lens { fill: none; stroke: var(--bg); stroke-width: 1.2; }
+.diag .dg-signal { stroke: var(--signal); }
+.diag .dg-ground { stroke: var(--ink); }
+.diag .dg-dim { stroke: var(--line-strong); }
+.diag-wrap .hotspot { width: 26px; height: 26px; background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.diag-wrap .hotspot:hover, .diag-wrap .hotspot[aria-expanded="true"] { background: var(--mars-500); border-color: var(--mars-400); color: #fff; }
+.diag-wrap .hotspot:focus-visible { outline-color: var(--focus); }
+@media (max-width: 900px) {
+  .diag-wrap .hotspot { width: 20px; height: 20px; font-size: 8px; }
+}
+
+/* ---------- Mission phases (extends the ISDC schematic styles) ---------- */
+.schem .ax .aruco rect { fill: none; stroke: var(--ink); }
+.schem .seeds rect { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: var(--ink); stroke-width: 1; }
+.schem .rock path { fill: color-mix(in srgb, var(--signal) 14%, transparent); stroke: var(--ink); stroke-width: 1; }
+.schem .bracket path { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+.schem .target-ring { fill: none; stroke: var(--signal); stroke-width: 1.5; }
+.schem[data-active="2"] .st2 .draw, .schem[data-active="3"] .st2 .draw, .schem[data-active="4"] .st2 .draw { stroke-dashoffset: 0; }
+
+/* ---------- Architecture ---------- */
+.arch { grid-column: 1 / -1; margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 16px 18px 12px; }
+.arch-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.arch-svg { min-width: 760px; width: 100%; height: auto; display: block; }
+.arch-svg * { vector-effect: non-scaling-stroke; }
+.arch-svg text { font: 400 11px var(--f-mono); letter-spacing: .05em; fill: var(--ink-2); }
+.arch-svg .ar-h { fill: var(--ink); font-weight: 500; }
+.arch-svg .ar-k { fill: var(--signal-text); font-weight: 500; letter-spacing: .1em; }
+.arch-svg .ar-sig { fill: var(--signal-text); }
+.arch-svg .ar-clean { fill: var(--navy-400); }
+.arch-svg .ar-dim { opacity: .8; }
+.arch-svg .ar-group { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 5; }
+.arch-svg .ar-box { fill: var(--bg); stroke: var(--ink); stroke-width: 1; }
+.arch-svg .ar-box--jet, .arch-svg .ar-box--px { stroke-width: 1.5; }
+.arch-svg .ar-wire { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.arch-svg .ar-wire--dirty { stroke: var(--signal); stroke-width: 1.5; }
+.arch-svg .ar-wire--clean { stroke: var(--navy-400); }
+.arch-svg .ar-head { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.arch-svg .ar-head--dirty { stroke: var(--signal); }
+.arch-svg .ar-head--clean { stroke: var(--navy-400); }
+:root[data-theme="dark"] .arch-svg .ar-wire--clean, :root[data-theme="dark"] .arch-svg .ar-head--clean { stroke: var(--navy-200); }
+:root[data-theme="dark"] .arch-svg .ar-clean { fill: var(--navy-200); }
+.arch-cap { margin-top: 10px; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .04em; color: var(--ink-2); }
+
+/* ---------- Datasheet: multi-line values ---------- */
+.spec-grid--multi dd span { display: block; }
+.spec-grid--multi dd span + span { color: var(--ink-2); font-size: var(--fs-sm); }
+
+/* ---------- Novelty cards ---------- */
+.nov-grid { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.nov { padding: var(--s-5) var(--s-5) var(--s-6); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: var(--s-2); }
+.nov-ill { aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--bg); margin-bottom: var(--s-3); }
+.nov-ill svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.nov-ill * { vector-effect: non-scaling-stroke; }
+.nov-ill text { font: 400 7px var(--f-mono); letter-spacing: .08em; fill: var(--ink-2); }
+.nov-no { font: 400 10px var(--f-mono); letter-spacing: .1em; color: var(--signal-text); }
+.nov-k { margin: 0; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.nov-t { font: 400 var(--fs-lg)/1.2 var(--f-display); margin: 0 0 4px; }
+.nov-d { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+@media (max-width: 1100px) { .nov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .nov-grid { grid-template-columns: 1fr; } }
+
+.nov-ill .n-lane { stroke: var(--line-strong); stroke-width: 1; }
+.nov-ill .n-x { fill: none; stroke: var(--signal); stroke-width: 1.25; }
+.nov-ill .n-drop { stroke: var(--ink); stroke-dasharray: 2 3; }
+.nov-ill .n-dot { fill: var(--signal); }
+.nov-ill .n-pad { fill: var(--signal); }
+.nov-ill .n-aruco { fill: var(--surface); stroke: var(--ink); }
+.nov-ill .n-aruco-in { fill: var(--ink); }
+.nov-ill .n-drone rect, .nov-ill .n-drone line { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.nov-ill .n-ray { stroke: var(--signal); stroke-dasharray: 2 3; opacity: .7; }
+.nov-ill .n-batt, .nov-ill .n-batt-tip { fill: none; stroke: var(--ink); }
+.nov-ill .n-fill { fill: var(--signal); opacity: .85; transform-box: fill-box; transform-origin: left center; transform: scaleX(.85); }
+.nov-ill .n-box { fill: none; stroke: var(--ink); }
+.nov-ill .n-stream { stroke: var(--line-strong); stroke-width: 6; stroke-dasharray: 2 2; }
+.nov-ill .n-packet { fill: var(--signal); }
+
+/* loops (paused until on screen; off entirely for reduced motion) */
+.nov-ill .n-dot--dual, .nov-ill .n-drone, .nov-ill .n-fill, .nov-ill .n-packet, .nov-ill .n-pad, .nov-ill .n-x { animation-play-state: paused; animation-duration: 4s; animation-iteration-count: infinite; animation-timing-function: var(--ease-inout); }
+.nov.is-on .nov-ill * { animation-play-state: running; }
+.nov--dual .n-dot--dual { animation-name: n-dual; }
+.nov--dual .n-x { animation-name: n-flash; }
+.nov--dock .n-drone { animation-name: n-dock; }
+.nov--dock .n-pad { animation-name: n-contact; }
+.nov--twin .n-fill { animation-name: n-twin; animation-duration: 6s; animation-timing-function: linear; }
+.nov--edge .n-packet { animation-name: n-packet; animation-duration: 2.4s; }
+@keyframes n-dual { 0% { transform: translate(0, 0); } 45% { transform: translate(76px, 0); } 60% { transform: translate(76px, 38px); } 100% { transform: translate(130px, 38px); } }
+@keyframes n-flash { 0%, 38% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes n-dock { 0% { transform: translateY(-6px); } 60%, 100% { transform: translateY(34px); } }
+@keyframes n-contact { 0%, 58% { opacity: .25; } 64%, 100% { opacity: 1; } }
+@keyframes n-twin { 0% { transform: scaleX(.85); } 30% { transform: scaleX(.18); } 70% { transform: scaleX(.85); } 100% { transform: scaleX(.3); } }
+@keyframes n-packet { 0% { transform: translateX(0); } 100% { transform: translateX(64px); } }
+.rm .nov-ill * { animation: none !important; }
+.nov--dock .n-drone { transform: translateY(34px); }
+.nov--edge .n-packet { transform: translateX(64px); }
+.nov--dual .n-dot--dual { transform: translate(130px, 38px); }
+.nov.is-on.nov--dock .n-drone, .nov.is-on.nov--edge .n-packet, .nov.is-on.nov--dual .n-dot--dual { transform: none; }
+
+/* ---------- Sortie Gantt: minutes instead of weeks ---------- */
+.gantt--min .g-weeks span { text-align: left; white-space: nowrap; overflow: visible; }
+.gantt--min .g-weeks span.tk { color: var(--ink); }
+.gantt--min .g-limit { border-left-style: dashed; }
+.gantt--min .g-limit span { left: auto; right: 8px; }
+
+/* ---------- Failsafe table (comms table styles) ---------- */
+.fs-table tbody th { white-space: normal; min-width: 150px; }
+.fs-table .band { white-space: nowrap; }
+@media (max-width: 760px) { .fs-table .band { white-space: normal; } }
+
+/* ---------- Components (no product photos yet) ---------- */
+.hw-grid { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.hw { padding: 16px 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); display: grid; gap: 6px; align-content: start; }
+.hw h3 { font: 500 var(--fs-base) var(--f-display); margin: 0; }
+.hw-role { margin: 0; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--signal-text); }
+.hw-spec { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.dh__meta { margin: 0; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.gantt--min .g-limit::after { left: -7px; }

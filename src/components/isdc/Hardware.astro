@@ -1,0 +1,42 @@
+---
+/* 06 · Components (flight hardware) and 07 · Comms links. */
+import { drone } from '@/content/seed/drone';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section" id="components" aria-labelledby="cmp-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">06 · Components</p>
+      <h2 id="cmp-title" class="h2">Flight hardware</h2>
+    </div>
+    <ul class="cmp-grid">
+      {drone.components.map((c, i) => (
+        <li class="cmp" data-reveal>
+          <div class="cmp-img"><img src={`/media/components/${c.img}`} alt={c.name} width="600" height="600" loading="lazy" decoding="async" /></div>
+          <span class="cmp-id" aria-hidden="true">C-{pad(i + 1)}</span>
+          <h3>{c.name}</h3><p>{c.role}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="comms" aria-labelledby="comms-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">07 · Comms links</p>
+      <h2 id="comms-title" class="h2">Four links, two pilots</h2>
+    </div>
+    <div class="comms" data-reveal>
+      <table class="comms-table">
+        <caption class="sr-only">Radio links on the drone</caption>
+        <thead><tr><th scope="col">Link</th><th scope="col">Hardware</th><th scope="col">Band</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          {drone.links.map((l) => (
+            <tr><th scope="row">{l.link}</th><td class="hw" data-label="Hardware">{l.hw}</td><td class="band" data-label="Band">{l.band}</td><td data-label="Notes">{l.note}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import type { CompetitionStatus } from '@/lib/types';
+import { STATUS_LABEL } from './util';
+interface Props { status: CompetitionStatus; note?: string }
+const { status, note } = Astro.props;
+---
+<span class={`pill cx-pill cx-pill--${status}`}>
+  <i class="dot" aria-hidden="true"></i><span>{STATUS_LABEL[status]}</span>{note && <span class="cx-pill__note">· {note}</span>}
+</span>

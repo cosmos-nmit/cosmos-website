@@ -1,0 +1,133 @@
+---
+/* 04 · Mission profiles: hairline schematics that light up step by step as the plan scrolls past. */
+import { drone } from '@/content/seed/drone';
+const sci = drone.missions.find((m) => m.key === 'science')!;
+const tech = drone.missions.find((m) => m.key === 'technology')!;
+---
+<section class="section" id="missions" aria-labelledby="missions-title">
+  <div class="wrap">
+    <div class="grid12"><div class="sec-head" data-reveal>
+      <p class="label">04 · Mission profiles</p>
+      <h2 id="missions-title" class="h2">Two missions, step by step</h2>
+      <p class="lede">ISDC sets a science mission and a technology mission. Scroll through each plan and the schematic lights up one step at a time.</p>
+    </div></div>
+
+    <article class="mission" data-mission="science" aria-labelledby="m-sci">
+      <div class="mission-fig">
+        <div class="schem" data-active="0">
+          <div class="schem-head"><span>MSN-A · Science</span><span class="schem-step">Step 0/{sci.steps.length}</span></div>
+          <svg viewBox="0 0 720 420" role="img" aria-labelledby="sci-svg-t">
+            <title id="sci-svg-t">Science mission schematic: flight from the pad to three zones at 10, 15 and 20 feet, imaging, a sensor drop into a 30 cm zone, and analysis against Mars conditions.</title>
+            <g class="ax">
+              <line x1="40" y1="360" x2="700" y2="360" class="ground" />
+              <line x1="44" y1="360" x2="44" y2="100" />
+              <line x1="38" y1="240" x2="50" y2="240" /><text x="56" y="244">10 FT</text>
+              <line x1="38" y1="180" x2="50" y2="180" /><text x="56" y="184">15 FT</text>
+              <line x1="38" y1="120" x2="50" y2="120" /><text x="56" y="124">20 FT</text>
+              <line class="guide" x1="50" y1="240" x2="690" y2="240" /><line class="guide" x1="50" y1="180" x2="690" y2="180" /><line class="guide" x1="50" y1="120" x2="690" y2="120" />
+              <rect x="86" y="346" width="28" height="14" /><text x="100" y="384" text-anchor="middle">PAD</text>
+              <ellipse cx="220" cy="360" rx="26" ry="6" /><text x="220" y="384" text-anchor="middle">Z1</text>
+              <ellipse cx="350" cy="360" rx="26" ry="6" /><text x="350" y="384" text-anchor="middle">Z2</text>
+              <ellipse cx="480" cy="360" rx="26" ry="6" /><text x="480" y="384" text-anchor="middle">Z3</text>
+            </g>
+            <g class="st st1">
+              <line class="tick" x1="220" y1="240" x2="220" y2="354" /><line class="tick" x1="350" y1="180" x2="350" y2="354" /><line class="tick" x1="480" y1="120" x2="480" y2="354" />
+              <path class="path draw" pathLength="1" d="M100 346 C 110 270, 170 240, 220 240 C 280 240, 300 180, 350 180 C 410 180, 430 120, 480 120" />
+              <g class="hold"><circle cx="220" cy="240" r="4.5" /><circle cx="350" cy="180" r="4.5" /><circle cx="480" cy="120" r="4.5" /></g>
+              <text x="232" y="230">BME280 ×2</text><text x="362" y="170">BME280 ×2</text><text x="492" y="110">BME280 ×2</text>
+            </g>
+            <g class="st st2">
+              <polygon class="frust" points="480,120 400,358 560,358" />
+              <polygon class="frust" points="350,180 312,358 336,358" />
+              <polygon class="frust" points="220,240 208,358 232,358" />
+              <text x="566" y="300">OVERVIEW</text><text x="268" y="300">OBLIQUE</text><text x="140" y="300">OVERHEAD</text>
+            </g>
+            <g class="st st3">
+              <path class="path draw" pathLength="1" d="M480 120 C 540 120, 600 200, 620 300" />
+              <ellipse class="target" cx="620" cy="360" rx="30" ry="8" />
+              <line class="cross" x1="584" y1="360" x2="656" y2="360" /><line class="cross" x1="620" y1="346" x2="620" y2="374" />
+              <line class="cross" x1="620" y1="306" x2="620" y2="340" />
+              <rect class="sensor" x="614" y="340" width="12" height="10" />
+              <text class="strong" x="620" y="400" text-anchor="middle">30 CM ZONE</text>
+              <g class="drone-ico" transform="translate(620 300)"><rect x="-14" y="-4" width="28" height="8" /><line x1="-24" y1="-7" x2="-6" y2="-7" /><line x1="6" y1="-7" x2="24" y2="-7" /></g>
+            </g>
+            <g class="st st4">
+              <rect class="readout" x="90" y="24" width="250" height="78" />
+              <text class="strong" x="104" y="46">MARS REFERENCE</text>
+              <text x="104" y="68">P ≈ 610 Pa · T ≈ −63 °C</text>
+              <text x="104" y="88">RH very low · 15 MIN WINDOW</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="mission-copy">
+        <header class="mission-head">
+          <p class="label label--plain">MSN-A</p>
+          <h3 id="m-sci" class="h3">{sci.title}</h3>
+          <p>{sci.summary}</p>
+        </header>
+        <ol class="msteps">
+          {sci.steps.map((s) => <li class="mstep"><h4>{s.t}</h4><p>{s.d}</p></li>)}
+        </ol>
+      </div>
+    </article>
+
+    <article class="mission" data-mission="technology" aria-labelledby="m-tech">
+      <div class="mission-fig">
+        <div class="schem" data-active="0">
+          <div class="schem-head"><span>MSN-B · Technology</span><span class="schem-step">Step 0/{tech.steps.length}</span></div>
+          <svg viewBox="0 0 720 420" role="img" aria-labelledby="tech-svg-t">
+            <title id="tech-svg-t">Technology mission schematic: an FPV approach without line of sight, propeller downwash cleaning a rover solar panel, before and after images, and a 50 metre survey radius.</title>
+            <g class="ax">
+              <line x1="20" y1="360" x2="700" y2="360" class="ground" />
+              <rect x="320" y="318" width="90" height="26" rx="3" />
+              <circle cx="334" cy="350" r="9" /><circle cx="365" cy="350" r="9" /><circle cx="396" cy="350" r="9" />
+              <line x1="365" y1="318" x2="365" y2="306" />
+              <rect class="panel-sol" x="315" y="296" width="100" height="10" />
+              <g class="dust"><circle cx="326" cy="292" r="1.8" /><circle cx="340" cy="291" r="1.4" /><circle cx="356" cy="292" r="2" /><circle cx="372" cy="291" r="1.4" /><circle cx="388" cy="292" r="1.8" /><circle cx="404" cy="291" r="1.4" /></g>
+              <text x="365" y="400" text-anchor="middle">ROVER · PANEL 0.4–1.0 M</text>
+            </g>
+            <g class="st st1">
+              <rect class="wall" x="120" y="250" width="14" height="110" />
+              <g class="pilot"><circle cx="70" cy="330" r="8" /><line x1="70" y1="338" x2="70" y2="360" /></g>
+              <text x="40" y="314">PILOT</text><text x="98" y="240">NO LINE OF SIGHT</text>
+              <path class="path draw" pathLength="1" d="M60 220 C 160 120, 280 150, 365 190" />
+              <path class="wave" d="M90 300 q 10 -10 20 0 M96 290 q 14 -16 28 0" />
+              <text x="150" y="140">FPV + TELEMETRY</text>
+            </g>
+            <g class="drone-ico" transform="translate(365 190)"><rect x="-22" y="-5" width="44" height="10" /><line x1="-40" y1="-9" x2="-10" y2="-9" /><line x1="10" y1="-9" x2="40" y2="-9" /></g>
+            <g class="st st2">
+              <path class="wash" d="M340 200 C 338 240, 330 270, 318 290" /><path class="wash" d="M355 200 L 352 286" />
+              <path class="wash" d="M375 200 L 378 286" /><path class="wash" d="M390 200 C 392 240, 400 270, 412 290" />
+              <g class="blown"><circle cx="300" cy="288" r="1.8" /><circle cx="292" cy="280" r="1.4" /><circle cx="430" cy="288" r="1.8" /><circle cx="440" cy="279" r="1.4" /></g>
+              <text x="430" y="236">DOWNWASH · NO CONTACT</text>
+            </g>
+            <g class="st st3">
+              <rect class="frame" x="520" y="40" width="80" height="54" /><text x="560" y="112" text-anchor="middle">BEFORE</text>
+              <g class="speck"><circle cx="535" cy="58" r="1.8" /><circle cx="552" cy="72" r="1.8" /><circle cx="570" cy="54" r="1.8" /><circle cx="588" cy="78" r="1.8" /><circle cx="545" cy="84" r="1.8" /></g>
+              <rect class="frame clean" x="612" y="40" width="80" height="54" /><text class="strong" x="652" y="112" text-anchor="middle">AFTER</text>
+              <polygon class="frust" points="365,196 330,294 400,294" />
+            </g>
+            <g class="st st4">
+              <ellipse class="radius draw" pathLength="1" cx="365" cy="360" rx="330" ry="34" />
+              <line class="cross" x1="365" y1="360" x2="695" y2="360" />
+              <text class="strong" x="540" y="350">R = 50 M</text>
+              <g class="obj"><path d="M96 352l8 8m0-8l-8 8M606 374l8 8m0-8l-8 8M200 380l8 8m0-8l-8 8" /></g>
+              <text x="84" y="344">OBJ · GPS</text><text x="560" y="404">OBJ · GPS</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="mission-copy">
+        <header class="mission-head">
+          <p class="label label--plain">MSN-B</p>
+          <h3 id="m-tech" class="h3">{tech.title}</h3>
+          <p>{tech.summary}</p>
+        </header>
+        <ol class="msteps">
+          {tech.steps.map((s) => <li class="mstep"><h4>{s.t}</h4><p>{s.d}</p></li>)}
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>

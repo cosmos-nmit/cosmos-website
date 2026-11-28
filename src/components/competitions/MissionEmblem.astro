@@ -1,0 +1,38 @@
+---
+/* Mission patch, or a hairline placeholder emblem (orbit rings + short name) when none is uploaded. */
+import type { Competition } from '@/lib/types';
+import { imgUrl } from '@/lib/content';
+
+interface Props { comp: Competition; size?: number; eager?: boolean }
+const { comp, size = 220, eager = false } = Astro.props;
+const label = comp.shortName.toUpperCase();
+const year = comp.startDate.slice(0, 4);
+const ticks = Array.from({ length: 48 }, (_, i) => {
+  const a = (i / 48) * Math.PI * 2, major = i % 4 === 0;
+  const r1 = 94, r2 = major ? 88 : 91;
+  return { x1: Math.sin(a) * r1, y1: -Math.cos(a) * r1, x2: Math.sin(a) * r2, y2: -Math.cos(a) * r2 };
+});
+---
+<div class="cx-emblem" style={`--size:${size}px`}>
+  {comp.patch ? (
+    <img
+      src={imgUrl(comp.patch, size * 2)}
+      alt={comp.patch.alt || `${comp.shortName} mission patch`}
+      width={comp.patch.w}
+      height={comp.patch.h}
+      loading={eager ? undefined : 'lazy'}
+      decoding="async"
+    />
+  ) : (
+    <svg viewBox="-100 -100 200 200" role="img" aria-label={`${comp.shortName} mission emblem (placeholder)`}>
+      <circle class="e-ring" r="97" />
+      <g class="e-ticks">{ticks.map((t) => <line x1={t.x1.toFixed(1)} y1={t.y1.toFixed(1)} x2={t.x2.toFixed(1)} y2={t.y2.toFixed(1)} />)}</g>
+      <circle class="e-ring e-faint" r="74" stroke-dasharray="1.5 4" />
+      <g class="e-orbitg" transform="rotate(-24)"><ellipse class="e-ring e-orbit" rx="84" ry="30" /><circle class="e-sig" cx="64.3" cy="-19.3" r="4" /></g>
+      <circle class="e-ring e-core" r="46" />
+      <text class="e-name" y="5" text-anchor="middle">{label}</text>
+      <text class="e-sub" y="22" text-anchor="middle">{year}</text>
+      <text class="e-sub" y="-24" text-anchor="middle">MISSION</text>
+    </svg>
+  )}
+</div>

@@ -1,0 +1,135 @@
+---
+/* Build-timeline scrubber: the 21 ISDC'27 build weeks as a hairline, with the plan's phases,
+   a NOW marker and one dot per post that has a buildWeek. Dots preview on hover/focus and
+   filter the card grid on click (src/scripts/blog/scrubber.ts). The <ol> list underneath is the
+   no-JS / "List view" fallback. */
+import type { Post } from '@/lib/types';
+import { drone } from '@/content/seed/drone';
+import { TOTAL_WEEKS, pad2, stampDate, phaseFor } from './util';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+
+type Phase = (typeof drone.timeline)[number];
+const now = drone.currentWeek;
+
+/* pack overlapping phases into lanes */
+const lanes: Phase[][] = [];
+for (const ph of [...drone.timeline].sort((a, b) => a.s - b.s || a.e - b.e)) {
+  const lane = lanes.find((l) => l[l.length - 1].e < ph.s);
+  lane ? lane.push(ph) : lanes.push([ph]);
+}
+
+
+/* oldest first so the dot order reads left → right, bottom → top */
+const asc = [...posts].sort((a, b) => +new Date(a.publishedAt) - +new Date(b.publishedAt));
+const onLine = asc.filter((p) => p.buildWeek && p.buildWeek >= 1 && p.buildWeek <= TOTAL_WEEKS);
+const off = asc.filter((p) => !onLine.includes(p));
+const stackIdx = new Map<string, number>();
+const perWeek = new Map<number, Post[]>();
+for (const p of onLine) {
+  const arr = perWeek.get(p.buildWeek!) ?? [];
+  stackIdx.set(p.slug, arr.length);
+  arr.push(p);
+  perWeek.set(p.buildWeek!, arr);
+}
+const dots = [...onLine].sort((a, b) => a.buildWeek! - b.buildWeek! || stackIdx.get(a.slug)! - stackIdx.get(b.slug)!);
+const weeks = Array.from({ length: TOTAL_WEEKS }, (_, i) => i + 1);
+const nowPhase = phaseFor(now);
+const label = (p: Post) =>
+  `${p.title}. ${p.buildWeek ? `Week ${p.buildWeek} of ${TOTAL_WEEKS}` : 'Off-timeline'}, ${stampDate(p.publishedAt)}`;
+const stateName: Record<string, string> = { done: 'done', active: 'in progress', float: 'running in parallel', crit: 'critical path', milestone: 'milestone' };
+---
+<div class="ml-scrub" data-scrub style={`--weeks:${TOTAL_WEEKS};--now:${now}`}>
+  <div class="ml-scrub__head">
+    <p class="ml-scrub__now mono">
+      <i class="dot" aria-hidden="true"></i>
+      <span>Now · Week {pad2(now)} / {TOTAL_WEEKS}</span>
+      {nowPhase && <span class="ml-scrub__phase">{nowPhase.name}</span>}
+    </p>
+    <div class="ml-scrub__tools">
+      <p class="ml-scrub__hint mono" id="ml-scrub-hint">Hover or focus a dot to preview. Arrow keys move, Enter filters.</p>
+      <button class="ml-scrub__view mono" type="button" aria-pressed="false" data-scrub-view hidden>List view</button>
+    </div>
+  </div>
+
+  <div class="ml-scrub__stage" data-scrub-stage>
+    <div class="ml-scrub__scroller" data-scrub-scroller>
+      <div class="ml-scrub__track" role="toolbar" aria-label="Mission Log posts on the 21-week build timeline" aria-describedby="ml-scrub-hint">
+        <div class="ml-scrub__line" aria-hidden="true">
+          <span class="ml-scrub__elapsed"></span>
+        </div>
+        <ol class="ml-scrub__ticks" aria-hidden="true">
+          {weeks.map((w) => <li class:list={[w === now && 'is-now', w < now && 'is-past']} style={`--w:${w}`}><span>{pad2(w)}</span></li>)}
+        </ol>
+        <div class="ml-scrub__lanes" aria-hidden="true">
+          {lanes.map((lane) => (
+            <div class="ml-scrub__lane">
+              {lane.map((ph) => (
+                <span class={`ml-ph ml-ph--${ph.state}`} style={`--s:${ph.s};--e:${ph.e}`} title={`W${pad2(ph.s)}${ph.e !== ph.s ? `–${pad2(ph.e)}` : ''} · ${ph.name} (${stateName[ph.state]})`}></span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="ml-scrub__nowmark" aria-hidden="true"><span class="mono">Now</span></div>
+        <div class="ml-scrub__dots">
+          {dots.map((p, i) => (
+            <button
+              type="button"
+              class="ml-dot"
+              data-dot
+              data-slug={p.slug}
+              data-week={String(p.buildWeek)}
+              style={`--w:${p.buildWeek};--i:${stackIdx.get(p.slug)}`}
+              aria-label={label(p)}
+              aria-pressed="false"
+              tabindex={i === 0 ? 0 : -1}
+            ></button>
+          ))}
+        </div>
+      </div>
+      {off.length > 0 && (
+        <div class="ml-scrub__off">
+          <div class="ml-scrub__dots ml-scrub__dots--off">
+            {off.map((p, i) => (
+              <button
+                type="button"
+                class="ml-dot ml-dot--off"
+                data-dot
+                data-slug={p.slug}
+                data-week="off"
+                style={`--i:${i}`}
+                aria-label={label(p)}
+                aria-pressed="false"
+                tabindex={dots.length === 0 && i === 0 ? 0 : -1}
+              ></button>
+            ))}
+          </div>
+          <span class="ml-scrub__offlabel mono" aria-hidden="true">Off-<br />timeline</span>
+        </div>
+      )}
+    </div>
+    <div class="ml-scrub__preview" data-scrub-preview aria-hidden="true" hidden></div>
+  </div>
+
+  <ol class="ml-scrub__list" data-scrub-list aria-label="Posts by build week">
+    {weeks.filter((w) => perWeek.has(w)).map((w) => (
+      <li>
+        <span class="ml-scrub__lw mono">W{pad2(w)}{w === now && ' · Now'}</span>
+        <span class="ml-scrub__lp">{phaseFor(w)?.name}</span>
+        <ul>
+          {perWeek.get(w)!.map((p) => <li><a class="tlink" href={`/blog/${p.slug}`}>{p.title}</a> <time class="mono" datetime={p.publishedAt}>{stampDate(p.publishedAt)}</time></li>)}
+        </ul>
+      </li>
+    ))}
+    {off.length > 0 && (
+      <li>
+        <span class="ml-scrub__lw mono">Off-timeline</span>
+        <span class="ml-scrub__lp">Events, outreach and other news</span>
+        <ul>
+          {off.map((p) => <li><a class="tlink" href={`/blog/${p.slug}`}>{p.title}</a> <time class="mono" datetime={p.publishedAt}>{stampDate(p.publishedAt)}</time></li>)}
+        </ul>
+      </li>
+    )}
+  </ol>
+</div>

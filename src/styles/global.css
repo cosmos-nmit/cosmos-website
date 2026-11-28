@@ -35,7 +35,7 @@
 .prose-cosmos > * + * { margin-top: 1.1em; }
 .prose-cosmos h2 { font-size: var(--fs-xl); margin-top: 2.2em; scroll-margin-top: 96px; }
 .prose-cosmos h3 { font-size: var(--fs-lg); font-weight: 500; margin-top: 1.8em; scroll-margin-top: 96px; }
-.prose-cosmos p { margin: 0; }
+.prose-cosmos p { margin-bottom: 0; }
 .prose-cosmos a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .2em; }
 .prose-cosmos ul, .prose-cosmos ol { padding-left: 1.3em; }
 .prose-cosmos ul { list-style: disc; } .prose-cosmos ol { list-style: decimal; }

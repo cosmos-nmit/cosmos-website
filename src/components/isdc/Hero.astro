@@ -1,0 +1,21 @@
+---
+/* ISDC'27 page hero: title, finals date and venue, status pills and the on-page index. */
+interface Props { shortName: string; dates: string; venue?: string; statusNote?: string; droneName: string; auw: string; week: number; weeks: number }
+const { shortName, dates, venue, statusNote, droneName, auw, week, weeks } = Astro.props;
+---
+<section class="dh" aria-labelledby="d-title">
+  <div class="wrap">
+    <p class="label">Briefing 01 · {shortName} · Our drone</p>
+    <h1 id="d-title" class="dh__title">Next mission: {shortName}</h1>
+    <p class="lede">The quadcopter Team COSMOS is building for the SPROS International Space Drone Challenge 2027. Finals: {dates}{venue && <>, {venue}</>}.</p>
+    <div class="dh__tags">
+      {statusNote && <span class="pill"><i class="dot" aria-hidden="true"></i>{statusNote}</span>}
+      <span class="pill">{droneName}</span>
+      <span class="pill">{auw}</span>
+      <span class="pill">Week {week}–{Math.min(week + 1, weeks)} / {weeks}</span>
+    </div>
+    <nav class="dh__index" aria-label="On this page">
+      <a href="#breakdown"><span>02</span>Build</a><a href="#specs"><span>03</span>Specs</a><a href="#missions"><span>04</span>Missions</a><a href="#timeline"><span>05</span>Timeline</a><a href="#components"><span>06</span>Components</a><a href="#comms"><span>07</span>Comms</a><a href="#spros"><span>08</span>SPROS · ISDC</a>
+    </nav>
+  </div>
+</section>

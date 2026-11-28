@@ -1,0 +1,63 @@
+---
+/* 06 · Novelty: four numbered cards, each with a small looping hairline illustration of the idea.
+   The loops only run while the card is on screen (and never with reduced motion). */
+import { ascend } from '@/content/seed/iroc';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section section--alt" id="novelty" aria-labelledby="nov-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">06 · Novelty</p>
+      <h2 id="nov-title" class="h2">Four ideas we bring</h2>
+      <p class="lede">A hybrid architecture instead of brute-force hardware: sensor fusion and efficient design to balance mass, edge compute and endurance.</p>
+    </div>
+    <ol class="nov-grid">
+      {ascend.novelties.map((n, i) => (
+        <li class={`nov nov--${n.key}`} data-reveal>
+          <div class="nov-ill" aria-hidden="true">
+            {n.key === 'dual' && (
+              <svg viewBox="0 0 160 90">
+                <line class="n-lane" x1="10" y1="28" x2="150" y2="28" /><line class="n-lane" x1="10" y1="66" x2="150" y2="66" />
+                <text x="10" y="18">L1 · VIO</text><text x="10" y="84">L2 · FLOW</text>
+                <path class="n-x" d="M84 22 l12 12 m0 -12 l-12 12" />
+                <line class="n-drop" x1="90" y1="34" x2="90" y2="62" />
+                <circle class="n-dot n-dot--dual" cx="14" cy="28" r="4" />
+              </svg>
+            )}
+            {n.key === 'dock' && (
+              <svg viewBox="0 0 160 90">
+                <line class="n-lane" x1="10" y1="80" x2="150" y2="80" />
+                <rect class="n-pad" x="44" y="72" width="22" height="6" /><rect class="n-pad" x="94" y="72" width="22" height="6" />
+                <rect class="n-aruco" x="70" y="70" width="20" height="10" /><rect class="n-aruco-in" x="74" y="72" width="5" height="4" />
+                <g class="n-drone"><rect x="60" y="16" width="40" height="8" /><line x1="44" y1="13" x2="70" y2="13" /><line x1="90" y1="13" x2="116" y2="13" /><line x1="56" y1="24" x2="56" y2="34" /><line x1="104" y1="24" x2="104" y2="34" /></g>
+                <line class="n-ray" x1="80" y1="26" x2="72" y2="68" /><line class="n-ray" x1="80" y1="26" x2="88" y2="68" />
+              </svg>
+            )}
+            {n.key === 'twin' && (
+              <svg viewBox="0 0 160 90">
+                <rect class="n-batt" x="14" y="24" width="120" height="30" /><rect class="n-batt-tip" x="134" y="32" width="6" height="14" />
+                <rect class="n-fill" x="18" y="28" width="112" height="22" />
+                <text x="14" y="76">12′ FLY</text><text x="62" y="76">20′ CHARGE</text><text x="124" y="76">9′ FLY</text>
+              </svg>
+            )}
+            {n.key === 'edge' && (
+              <svg viewBox="0 0 160 90">
+                <rect class="n-box" x="10" y="30" width="30" height="24" /><text x="10" y="22">UAV</text>
+                <rect class="n-box" x="120" y="30" width="30" height="24" /><text x="120" y="22">BASE</text>
+                <line class="n-stream" x1="44" y1="42" x2="116" y2="42" />
+                <path class="n-x" d="M74 32 l12 12 m0 -12 l-12 12" />
+                <rect class="n-packet" x="44" y="62" width="8" height="8" />
+                <line class="n-lane" x1="44" y1="66" x2="116" y2="66" />
+                <text x="52" y="86">VERIFIED · KB</text>
+              </svg>
+            )}
+          </div>
+          <span class="nov-no" aria-hidden="true">N-{pad(i + 1)}</span>
+          <p class="nov-k">{n.kicker}</p>
+          <h3 class="nov-t">{n.title}</h3>
+          <p class="nov-d">{n.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

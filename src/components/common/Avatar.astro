@@ -1,0 +1,35 @@
+---
+/* A member photo, or an initials placeholder drawn as a hairline orbit. */
+import type { Img } from '@/lib/types';
+import { imgUrl } from '@/lib/content';
+interface Props { name: string; photo?: Img; size?: number }
+const { name, photo, size = 72 } = Astro.props;
+const initials = name.replace(/\b(Dr|Mr|Ms|Mrs)\.?\s+/i, '').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+// deterministic angle for the orbit marker, so each placeholder differs slightly
+const a = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % 360;
+const rad = (a * Math.PI) / 180;
+---
+{photo ? (
+  <img class="av av--img" src={imgUrl(photo, size * 3)} alt="" width={size} height={size} loading="lazy" decoding="async"
+    style={`--av:${size}px;${photo.lqip ? `background-image:url('${photo.lqip}')` : ''}`} />
+) : (
+  <span class="av av--ph" style={`--av:${size}px`} aria-hidden="true">
+    <svg viewBox="0 0 72 72" fill="none">
+      <circle cx="36" cy="36" r="35" stroke="currentColor" stroke-opacity=".35" />
+      <g transform="rotate(-24 36 36)">
+        <ellipse cx="36" cy="36" rx="33" ry="12" stroke="currentColor" stroke-opacity=".2" />
+        <circle cx={36 + 33 * Math.cos(rad)} cy={36 + 12 * Math.sin(rad)} r="2.4" class="av__dot" />
+      </g>
+    </svg>
+    <span>{initials}</span>
+  </span>
+)}
+
+<style>
+  .av { width: var(--av); height: var(--av); border-radius: 50%; flex: none; }
+  .av--img { object-fit: cover; background-size: cover; background-color: var(--bg-alt); }
+  .av--ph { position: relative; display: inline-grid; place-items: center; color: var(--ink); background: var(--bg-alt); }
+  .av--ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .av--ph span { font: 300 calc(var(--av) * .34)/1 var(--f-display); letter-spacing: .02em; position: relative; }
+  .av__dot { fill: var(--signal); }
+</style>

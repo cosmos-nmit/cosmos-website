@@ -1,0 +1,39 @@
+---
+/* Share buttons: copy link (toast), LinkedIn, WhatsApp, X, and the Web Share API on touch devices
+   (wired in src/scripts/blog/article.ts). */
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const links = [
+  { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, d: 'M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-8M10.5 13a3 3 0 0 1 6 0v4.5' },
+  { name: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`, d: 'M4.5 19.5l1.2-3.6A7.5 7.5 0 1 1 8.4 18.5zM9 9.2c.3 2.6 2.4 4.9 5.6 5.6l1-1.2-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z' },
+  { name: 'X', href: `https://x.com/intent/post?text=${t}&url=${u}`, d: 'M5 5l14 14M19 5l-14 14' },
+];
+---
+<div class="ml-share" data-share data-url={url} data-title={title}>
+  <p class="ml-share__k mono" id="ml-share-k">Share</p>
+  <ul class="ml-share__list" aria-labelledby="ml-share-k">
+    <li>
+      <button class="ml-share__btn" type="button" data-copy aria-label="Copy link to this post">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+        <span class="ml-share__txt">Copy link</span>
+      </button>
+    </li>
+    {links.map((l) => (
+      <li>
+        <a class="ml-share__btn" href={l.href} target="_blank" rel="noopener" aria-label={`Share on ${l.name} (opens in a new tab)`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={l.d} /></svg>
+          <span class="ml-share__txt">{l.name}</span>
+        </a>
+      </li>
+    ))}
+    <li data-native hidden>
+      <button class="ml-share__btn" type="button" data-native-btn aria-label="Share using your device">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7" /></svg>
+        <span class="ml-share__txt">More…</span>
+      </button>
+    </li>
+  </ul>
+  <div class="ml-toast mono" role="status" data-toast></div>
+</div>

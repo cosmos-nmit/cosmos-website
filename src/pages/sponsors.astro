@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import CtaBand from '@/components/common/CtaBand.astro';
+import SponsorLogo from '@/components/sponsors/SponsorLogo.astro';
+import { getSponsors, getEvents, getSettings, getNextMission } from '@/lib/content';
+import type { SponsorTier } from '@/lib/types';
+import '@/styles/pages.css';
+
+const [sponsors, events, s, mission] = await Promise.all([getSponsors(), getEvents(), getSettings(), getNextMission()]);
+const TIERS: SponsorTier[] = ['Platinum', 'Gold', 'Silver', 'Technical Partner'];
+const tiers = TIERS.map((t) => ({ tier: t, list: sponsors.filter((x) => x.tier === t) }));
+const past = events.filter((e) => !e.upcoming && e.metric);
+/* Sum of the event metrics (participants / registrations). "+" when any figure is a lower bound. */
+const total = past.reduce((n, e) => n + (parseInt(e.metric ?? '', 10) || 0), 0);
+const plus = past.some((e) => /\+/.test(e.metric ?? ''));
+const mailto = `mailto:${s.email}?subject=${encodeURIComponent('Sponsorship brochure request')}`;
+const brochure = s.brochureUrl
+  ? { href: s.brochureUrl, label: 'Download the sponsor brochure', download: true }
+  : { href: mailto, label: 'Request our brochure' };
+---
+<BaseLayout title="Sponsors" description="The partners who make Team COSMOS possible, and how your organisation can support our ISDC'27 campaign.">
+  <PageHero label="Sponsors · Partners" title="Our partners" lede={`The organisations and tools behind our build. Sponsorship funds the hardware, fabrication and travel for ${mission?.shortName ?? "ISDC'27"}, and puts your brand in front of the students who will build what's next.`} />
+
+  <section class="section" style="padding-top:var(--s-6)" aria-labelledby="tiers-title">
+    <div class="wrap">
+      <h2 id="tiers-title" class="sr-only">Sponsor tiers</h2>
+      {tiers.map(({ tier, list }) => (
+        <section class="tier grid12" aria-labelledby={`tier-${tier.replace(/\s/g, '-')}`}>
+          <h3 id={`tier-${tier.replace(/\s/g, '-')}`} class="tier__name">{tier}</h3>
+          {list.length > 0 ? (
+            <ul class:list={['tier__grid', { 'tier__grid--lg': tier === 'Platinum' || tier === 'Gold' }]} role="list">
+              {list.map((sp) => <SponsorLogo sponsor={sp} large={tier === 'Platinum'} />)}
+            </ul>
+          ) : (
+            <a class="tier__open" href="#become">
+              <span class="tier__dash" aria-hidden="true"></span>
+              <span><b>Open</b> · this tier is available for the {mission?.shortName ?? "ISDC'27"} season</span>
+              <span class="tier__go" aria-hidden="true">→</span>
+            </a>
+          )}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="why-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Why sponsor COSMOS</p>
+      <div class="split__body">
+        <h2 id="why-title" class="h2">Reach the next generation of space engineers</h2>
+        <p>We run events, publish our engineering and compete on an international stage. Sponsors are credited on this site and across our channels, and we tailor further visibility to each partnership.</p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:var(--s-7)">
+      <ul class="stats" role="list">
+        {past.map((e) => {
+          const m = e.metric!.match(/^(\d+)(.*)$/);
+          return (
+            <li data-reveal>
+              <b data-count={m ? m[1] : undefined} data-suf={m ? m[2] : undefined}>{e.metric}</b>
+              <span>{e.metricLabel}</span>
+              <small>{e.name}</small>
+            </li>
+          );
+        })}
+        {past.length > 1 && (
+          <li data-reveal>
+            <b data-count={total} data-suf={plus ? '+' : ''}>{total}{plus ? '+' : ''}</b>
+            <span>Reached in {past.length} events</span>
+            <small>Participants and registrations combined</small>
+          </li>
+        )}
+      </ul>
+      <ul class="flist why" role="list">
+        <li><h3>An international stage</h3><p>{mission ? `${mission.name}${mission.venue ? `, ${mission.venue}` : ''}.` : 'International student competitions.'}</p></li>
+        <li><h3>Published research</h3><p>Our work appears in IEEE ICDSNS 2025. <a class="tlink" href="/research">See the paper</a>.</p></li>
+        <li><h3>Students, on campus and online</h3><p>Events at NMIT, school outreach, and the team's <a class="tlink" href={s.instagram} rel="noopener">Instagram</a> and <a class="tlink" href={s.linkedin} rel="noopener">LinkedIn</a>.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="become">
+    <CtaBand label="Become a sponsor" id="become-title" title="Partner with COSMOS" text="Cash, components, software licences or fabrication time: every kind of support moves the drone forward. We'll tailor visibility to what you give." primary={brochure} secondary={{ href: '/join', label: 'Contact the team' }} />
+  </div>
+</BaseLayout>
+
+<style>
+  .tier { padding-block: var(--s-6); border-top: 1px solid var(--line); row-gap: var(--s-4); align-items: start; }
+  .tier__name { grid-column: 1 / 4; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-top: var(--s-2); }
+  .tier__grid { grid-column: 4 / -1; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--s-3); }
+  .tier__grid--lg { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .tier__open { grid-column: 4 / -1; display: flex; align-items: center; gap: var(--s-4); min-height: 72px; padding: var(--s-4) var(--s-5); border: 1px dashed var(--line-strong); color: var(--ink-2); text-decoration: none; font-size: var(--fs-sm); transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .tier__open b { font-weight: 500; color: var(--ink); }
+  .tier__open:hover { border-color: var(--ink); color: var(--ink); }
+  .tier__dash { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--signal); flex: none; }
+  .tier__go { margin-left: auto; transition: transform var(--dur-micro) var(--ease-out); }
+  .tier__open:hover .tier__go { transform: translateX(4px); }
+  .why { margin-top: var(--s-7); }
+  #become { scroll-margin-top: 64px; }
+  @media (max-width: 899px) { .tier__name, .tier__grid, .tier__open { grid-column: 1 / -1; } }
+</style>

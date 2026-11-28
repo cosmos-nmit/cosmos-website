@@ -1,0 +1,82 @@
+---
+/* Contact form. Works as a plain POST to /api/contact; src/scripts/join/contact.ts enhances it with
+   inline validation, an aria-live status and a mailto fallback when the endpoint is unavailable. */
+interface Props { email: string }
+const { email } = Astro.props;
+const INTERESTS = ['Join', 'Sponsor', 'Media', 'Other'];
+---
+<form class="cf" action="/api/contact" method="post" novalidate data-contact data-email={email}>
+  <div class="cf__row">
+    <label for="cf-name">Name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="cf-name-err" />
+    <p class="cf__err" id="cf-name-err" data-err="name"></p>
+  </div>
+  <div class="cf__row">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err" />
+    <p class="cf__err" id="cf-email-err" data-err="email"></p>
+  </div>
+  <fieldset class="cf__row cf__interest" aria-describedby="cf-interest-err">
+    <legend>I'm interested in</legend>
+    <div class="cf__opts">
+      {INTERESTS.map((v, i) => (
+        <label class="cf__opt"><input type="radio" name="interest" value={v} checked={i === 0} /> <span>{v === 'Join' ? 'Joining' : v === 'Sponsor' ? 'Sponsoring' : v}</span></label>
+      ))}
+    </div>
+    <p class="cf__err" id="cf-interest-err" data-err="interest"></p>
+  </fieldset>
+  <div class="cf__row">
+    <label for="cf-msg">Message</label>
+    <textarea id="cf-msg" name="message" rows="6" required minlength="10" maxlength="4000" aria-describedby="cf-msg-hint cf-msg-err"></textarea>
+    <p class="cf__hint" id="cf-msg-hint">10 to 4,000 characters.</p>
+    <p class="cf__err" id="cf-msg-err" data-err="message"></p>
+  </div>
+  <!-- honeypot: hidden from people, tempting to bots -->
+  <div class="cf__hp" aria-hidden="true">
+    <label for="cf-company">Company</label>
+    <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="cf__foot">
+    <button class="btn" type="submit" data-submit>Send message <span class="dot" aria-hidden="true"></span></button>
+    <p class="cf__status" role="status" aria-live="polite" data-status></p>
+  </div>
+  <p class="cf__fallback" data-fallback hidden>
+    You can also write to us directly: <a class="tlink" href={`mailto:${email}`} data-mailto>{email}</a>
+  </p>
+</form>
+
+<script>import '@/scripts/join/contact';</script>
+
+<style>
+  .cf { display: grid; gap: var(--s-5); }
+  .cf__row { display: grid; gap: var(--s-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cf label, .cf legend { font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding: 0; }
+  .cf legend { margin-bottom: var(--s-2); }
+  .cf input[type="text"], .cf input[type="email"], .cf textarea {
+    width: 100%; font: 400 var(--fs-base) var(--f-body); color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line-strong); border-radius: var(--r-1); padding: 12px 14px; min-height: 48px;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .cf textarea { resize: vertical; min-height: 160px; }
+  .cf input:hover, .cf textarea:hover { border-color: var(--ink); }
+  .cf input:focus-visible, .cf textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+  .cf [aria-invalid="true"] { border-color: var(--signal-text); }
+  .cf__opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .cf__opt { position: relative; display: inline-flex; }
+  .cf__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .cf__opt span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font: 400 13px var(--f-mono); letter-spacing: .03em; text-transform: none; color: var(--ink); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+  .cf__opt:hover span { border-color: var(--ink); }
+  .cf__opt input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cf__opt input:checked + span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); }
+  .cf__opt input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .cf__hint { margin: 0; font: 400 var(--fs-xs) var(--f-mono); color: var(--ink-2); }
+  .cf__err { margin: 0; font: 400 var(--fs-sm) var(--f-body); color: var(--signal-text); }
+  .cf__err:empty { display: none; }
+  .cf__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .cf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .cf__status { margin: 0; font: 400 var(--fs-sm) var(--f-mono); color: var(--ink); }
+  .cf__status[data-tone="error"] { color: var(--signal-text); }
+  .cf__fallback { margin: 0; color: var(--ink-2); }
+  .cf__fallback[hidden] { display: none; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+</style>

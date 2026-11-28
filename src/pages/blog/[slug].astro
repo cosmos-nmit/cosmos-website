@@ -1,0 +1,132 @@
+---
+/* /blog/[slug]: a Mission Log article with reading progress, TOC, share bar, related posts,
+   prev/next and BlogPosting JSON-LD. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Toc from '@/components/blog/Toc.astro';
+import ShareBar from '@/components/blog/ShareBar.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import { getPosts, getPost, imgUrl } from '@/lib/content';
+import { renderPortableText, toc } from '@/lib/portableText';
+import type { Post } from '@/lib/types';
+import { logNumbers, stamp, longDate, coverSrc, coverSrcset, related, pad2, pad3, phaseFor, TOTAL_WEEKS } from '@/components/blog/util';
+import '@/styles/blog.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const all = await getPosts();
+const post = ((await getPost(slug)) ?? all.find((p) => p.slug === slug)) as Post;
+const logs = logNumbers(all);
+const logNo = logs.get(post.slug) ?? 1;
+const items = toc(post.body);
+const html = renderPortableText(post.body);
+const rel = related(post, all);
+
+/* chronological neighbours: all is newest-first */
+const i = all.findIndex((p) => p.slug === post.slug);
+const newer = i > 0 ? all[i - 1] : undefined;
+const older = i >= 0 && i < all.length - 1 ? all[i + 1] : undefined;
+
+const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const url = new URL(`/blog/${post.slug}`, site).href;
+const ogImg = post.seo?.image ?? post.cover;
+const ogUrl = imgUrl(ogImg, 1200);
+const title = post.seo?.title ?? post.title;
+const description = post.seo?.description ?? post.excerpt;
+const phase = post.buildWeek ? phaseFor(post.buildWeek) : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description,
+  image: [new URL(ogUrl, site).href],
+  datePublished: post.publishedAt,
+  dateModified: post.publishedAt,
+  author: post.author.name === 'Team COSMOS'
+    ? { '@type': 'Organization', name: 'Team COSMOS', url: site.href }
+    : { '@type': 'Person', name: post.author.name },
+  publisher: { '@type': 'Organization', name: 'Team COSMOS', logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href } },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  url,
+  keywords: post.tags.join(', '),
+  articleSection: post.tags[0],
+  timeRequired: `PT${post.readingMinutes}M`,
+  isPartOf: { '@type': 'Blog', name: 'Team COSMOS · Mission Log', url: new URL('/blog', site).href },
+};
+---
+<BaseLayout title={title} description={description} image={ogUrl} type="article" publishedTime={post.publishedAt} jsonLd={jsonLd}>
+  <div class="ml-progress" aria-hidden="true"><span data-progress></span></div>
+
+  <article class="ml-article" data-article>
+    <header class="ml-art-head wrap">
+      <a class="ml-back mono" href="/blog"><span aria-hidden="true">←</span> Mission Log</a>
+      <p class="ml-stamp mono"><time datetime={post.publishedAt}>{stamp(post, logNo)}</time></p>
+      <h1 class="ml-art-h1">{post.title}</h1>
+      <p class="lede">{post.excerpt}</p>
+      <dl class="ml-meta">
+        <div><dt>Author</dt><dd>{post.author.name}{post.author.role && <span class="sr-only">, {post.author.role}</span>}</dd></div>
+        <div><dt>Published</dt><dd><time datetime={post.publishedAt}>{longDate(post.publishedAt)}</time></dd></div>
+        <div><dt>Reading time</dt><dd>{post.readingMinutes} min</dd></div>
+        <div><dt>Build week</dt><dd>{post.buildWeek ? <>Week {pad2(post.buildWeek)} / {TOTAL_WEEKS}{phase && <span class="sr-only">, {phase.name}</span>}</> : 'Off-timeline'}</dd></div>
+        <div><dt>Subsystem</dt><dd>{post.subsystem ?? '—'}</dd></div>
+        <div><dt>Tags</dt><dd><span class="ml-chips">{post.tags.map((t) => <a class="ml-chip" href={`/blog?tag=${encodeURIComponent(t)}`}>{t}</a>)}</span></dd></div>
+      </dl>
+      <figure class="ml-cover">
+        <img
+          src={coverSrc(post.cover, 1600)}
+          srcset={coverSrcset(post.cover)}
+          sizes="(min-width: 1320px) 1272px, 100vw"
+          alt={post.cover.alt}
+          width={post.cover.w}
+          height={post.cover.h}
+          fetchpriority="high"
+          decoding="async"
+        />
+        {(post.cover.caption || post.cover.credit) && <figcaption>{[post.cover.caption, post.cover.credit].filter(Boolean).join(' · ')}</figcaption>}
+      </figure>
+    </header>
+
+    <div class="ml-art wrap">
+      <Toc items={items} />
+      <div class="ml-art-body">
+        <div class="prose-cosmos" set:html={html} />
+        <p class="ml-art-end mono">End of log {pad3(logNo)}</p>
+      </div>
+      <ShareBar url={url} title={post.title} />
+    </div>
+  </article>
+
+  {rel.length > 0 && (
+    <section class="ml-sec ml-related wrap" aria-labelledby="ml-rel-h">
+      <h2 class="ml-num" id="ml-rel-h"><span>Related</span> / More from the log</h2>
+      <div class="ml-grid">
+        {rel.map((p) => <PostCard post={p} logNo={logs.get(p.slug)!} />)}
+      </div>
+    </section>
+  )}
+
+  <nav class="ml-sec ml-sec--end wrap" aria-label="Previous and next posts">
+    <div class="ml-pn">
+      {older && (
+        <a href={`/blog/${older.slug}`} rel="prev">
+          <span class="mono">← Previous · Log {pad3(logs.get(older.slug)!)}</span>
+          <strong>{older.title}</strong>
+        </a>
+      )}
+      {newer && (
+        <a class="is-next" href={`/blog/${newer.slug}`} rel="next">
+          <span class="mono">Next · Log {pad3(logs.get(newer.slug)!)} →</span>
+          <strong>{newer.title}</strong>
+        </a>
+      )}
+    </div>
+  </nav>
+</BaseLayout>
+
+<script>
+  import '@/scripts/blog/article';
+</script>

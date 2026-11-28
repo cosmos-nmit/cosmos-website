@@ -1,0 +1,21 @@
+---
+/* IRoC-U 2026 page hero: competition, mission name, one-line brief, status pills and the on-page index. */
+interface Props { shortName: string; name: string; organiser?: string; statusNote?: string; pills: string[]; line: string; intro: string }
+const { shortName, name, organiser, statusNote, pills, line, intro } = Astro.props;
+---
+<section class="dh" aria-labelledby="d-title">
+  <div class="wrap">
+    <p class="label">Briefing 01 · {shortName} · Our mission</p>
+    <h1 id="d-title" class="dh__title">{shortName} · ASCEND</h1>
+    <p class="lede dh__line">{line}</p>
+    <p class="dh__intro">{intro}</p>
+    <p class="dh__meta">{name}{organiser && <> · {organiser}</>}</p>
+    <div class="dh__tags">
+      {statusNote && <span class="pill"><i class="dot" aria-hidden="true"></i>{statusNote}</span>}
+      {pills.map((p) => <span class="pill">{p}</span>)}
+    </div>
+    <nav class="dh__index" aria-label="On this page">
+      <a href="#breakdown"><span>02</span>Build</a><a href="#phases"><span>03</span>Phases</a><a href="#architecture"><span>04</span>Architecture</a><a href="#specs"><span>05</span>Specs</a><a href="#novelty"><span>06</span>Novelty</a><a href="#sorties"><span>07</span>Sorties</a><a href="#failsafe"><span>08</span>Failsafes</a><a href="#components"><span>09</span>Components</a>
+    </nav>
+  </div>
+</section>

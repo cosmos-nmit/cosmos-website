@@ -1,0 +1,38 @@
+---
+/* One sponsor: the official logo when uploaded (SVG or PNG, contained at a consistent height, monochrome
+   until hover/focus reveals the brand colours), otherwise a text wordmark. */
+import type { Sponsor } from '@/lib/types';
+import { imgUrl } from '@/lib/content';
+interface Props { sponsor: Sponsor; large?: boolean }
+const { sponsor, large = false } = Astro.props;
+const Tag = sponsor.url ? 'a' : 'div';
+const isSvg = sponsor.logo ? /\.svg(\?|$)/i.test(sponsor.logo.src) : false;
+const src = sponsor.logo ? (isSvg ? sponsor.logo.src : imgUrl(sponsor.logo, 480)) : '';
+const h = large ? 64 : 48;
+const w = sponsor.logo ? Math.round((sponsor.logo.w / sponsor.logo.h) * h) : 0;
+---
+<li class:list={['sp', { 'sp--lg': large }]}>
+  <Tag class="sp__card" href={sponsor.url} rel={sponsor.url ? 'noopener sponsored' : undefined}>
+    {sponsor.logo ? (
+      <img class="sp__logo" src={src} alt={sponsor.name} width={w} height={h} loading="lazy" decoding="async" />
+    ) : (
+      <span class="sp__word">{sponsor.name}</span>
+    )}
+    <span class="sp__tier">{sponsor.tier}{sponsor.url && <span class="sr-only"> (opens {sponsor.name}'s website)</span>}</span>
+  </Tag>
+</li>
+
+<style>
+  .sp { list-style: none; }
+  .sp__card { position: relative; display: grid; place-items: center; gap: var(--s-3); min-height: 148px; padding: var(--s-6) var(--s-5) var(--s-4); border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color var(--dur-micro) var(--ease-out); }
+  .sp--lg .sp__card { min-height: 188px; }
+  a.sp__card:hover, a.sp__card:focus-visible { border-color: var(--ink); }
+  /* Logos sit on a light plate in both themes so every brand renders on the background it was designed for. */
+  .sp__logo { height: 48px; width: auto; max-width: 100%; object-fit: contain; padding: 8px 12px; box-sizing: content-box; background: #FFFFFF; border-radius: var(--r-1); filter: grayscale(1) contrast(1.05); opacity: .78; transition: filter var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
+  .sp--lg .sp__logo { height: 64px; }
+  a.sp__card:hover .sp__logo, a.sp__card:focus-visible .sp__logo { filter: none; opacity: 1; }
+  .sp__word { font: 500 clamp(1.25rem, 1rem + 1vw, 1.6rem)/1.1 var(--f-display); letter-spacing: .02em; text-align: center; transition: color var(--dur-micro) var(--ease-out); }
+  .sp--lg .sp__word { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); }
+  a.sp__card:hover .sp__word { color: var(--signal-text); }
+  .sp__tier { font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+</style>

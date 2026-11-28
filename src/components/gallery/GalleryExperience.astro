@@ -1,0 +1,137 @@
+---
+/* The gallery: album chips, the WebGL "Survey Field" (Variant A, restyled in Variant C's language),
+   the accessible grid view and the shared lightbox. The grid is rendered here as real HTML so it works
+   without JavaScript; src/scripts/gallery/gallery.ts enhances it. */
+import type { Album, GalleryItem } from '@/lib/types';
+import { imgUrl, imgSrcset } from '@/lib/content';
+import '@/styles/gallery.css';
+
+interface Props {
+  items: GalleryItem[];
+  albums: Album[];
+  album?: string;          // initial album filter (album pages)
+  title: string;
+  lede: string;
+  label?: string;
+}
+const { items, albums, album = 'all', title, lede, label = 'Gallery · Survey field' } = Astro.props;
+const counts = items.reduce<Record<string, number>>((m, it) => { m[it.album] = (m[it.album] ?? 0) + 1; return m; }, {});
+const albumList = albums.filter((a) => counts[a.slug]);
+const albumTitle = Object.fromEntries(albums.map((a) => [a.slug, a.title]));
+const shown = album === 'all' ? items.length : (counts[album] ?? 0);
+const pad = (n: number, w = 2) => String(n).padStart(w, '0');
+
+/* Data for the field and lightbox. lqip stays out of this payload (the grid already carries it). */
+const data = {
+  album,
+  base: album === 'all' ? '/gallery' : `/gallery/${album}`,
+  albums: albumList.map((a) => ({ slug: a.slug, title: a.title })),
+  items: items.map((it) => ({
+    id: it.id, album: it.album, type: it.type, w: it.w, h: it.h,
+    caption: it.caption ?? it.alt ?? '', alt: it.alt || it.caption || '', credit: it.credit ?? '',
+    videoUrl: it.videoUrl,
+    thumb: imgUrl(it, 800), full: imgUrl(it, 1800), field: imgUrl(it, 512),
+  })),
+};
+---
+<section class="g-head" aria-labelledby="g-title">
+  <div class="wrap grid12">
+    <p class="label g-head__label">{label}</p>
+    <h1 id="g-title" class="g-head__h1">{title}</h1>
+    <p class="lede g-head__lede">{lede}</p>
+    <dl class="g-head__meta">
+      <div><dt>Frames</dt><dd data-g-total>{pad(shown)}</dd></div>
+      <div><dt>Albums</dt><dd>{pad(albumList.length)}</dd></div>
+      <div><dt>Site</dt><dd>NMIT · Bengaluru</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="g-body" aria-label="Photos">
+  <div class="wrap">
+    <div class="g-bar">
+      <div class="chips" role="group" aria-label="Filter by album" data-chips>
+        <button type="button" class="chip" data-album="all" aria-pressed={album === 'all' ? 'true' : 'false'}>All <small>{pad(items.length)}</small></button>
+        {albumList.map((a) => (
+          <button type="button" class="chip" data-album={a.slug} aria-pressed={album === a.slug ? 'true' : 'false'}>{a.title} <small>{pad(counts[a.slug])}</small></button>
+        ))}
+      </div>
+      <div class="seg" role="group" aria-label="View" data-views hidden>
+        <button type="button" data-view="field" aria-pressed="false">Survey field</button>
+        <button type="button" data-view="grid" aria-pressed="true">Grid view</button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-g-live></p>
+  </div>
+
+  <div class="field" data-field data-lenis-prevent hidden>
+    <canvas class="field__canvas" aria-hidden="true"></canvas>
+    <div class="field__focus" tabindex="0" role="application" aria-roledescription="photo field"
+      aria-label="Survey field. Arrow keys pan, Enter opens the photo under the orange marker. The grid view lists every photo."></div>
+    <div class="fh" aria-hidden="true">
+      <span class="fh__corner fh__corner--tl"></span><span class="fh__corner fh__corner--tr"></span>
+      <span class="fh__corner fh__corner--bl"></span><span class="fh__corner fh__corner--br"></span>
+      <span class="fh__reticle"></span>
+      <div class="fh__box fh__tl"><span class="fh__sector" data-fh-sector>Sector E00 · N00</span><span data-fh-xy>X +0000 · Y +0000</span></div>
+      <div class="fh__box fh__tr"><span data-fh-count>{pad(shown)} frames</span><span>13.1287° N · 77.5870° E</span></div>
+      <div class="fh__box fh__bl"><span class="fh__hint">Drag · Scroll · Arrow keys · Enter</span><span class="fh__cap" data-fh-cap></span></div>
+      <div class="fh__map"><canvas width="168" height="108"></canvas><span>Minimap</span></div>
+    </div>
+  </div>
+
+  <div class="wrap gv" data-grid-view>
+    <ul class="gv__list" role="list">
+      {items.map((it, i) => {
+        const on = album === 'all' || it.album === album;
+        const cap = it.caption ?? it.alt ?? '';
+        return (
+          <li class="gv__item" data-album={it.album} hidden={!on}>
+            <button type="button" class="tile" data-i={i}
+              aria-label={`Open ${it.type === 'video' ? 'video' : 'photo'}: ${cap}`}>
+              <span class="tile__fr" style={it.lqip ? `background-image:url('${it.lqip}')` : undefined}>
+                <img src={imgUrl(it, 800)} srcset={imgSrcset(it)} sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 320px"
+                  alt={it.alt || cap} width={it.w} height={it.h} loading="lazy" decoding="async" />
+                {it.type === 'video' && <span class="tile__badge">Video</span>}
+              </span>
+              <span class="tile__meta"><b>{cap}</b><span>{albumTitle[it.album] ?? ''} · {pad(i + 1, 3)}</span></span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<div class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" data-lb hidden>
+  <div class="lb__backdrop" data-lb-backdrop></div>
+  <div class="lb__top">
+    <span class="lb__count" data-lb-count>01 / 01</span>
+    <span class="lb__album" data-lb-album></span>
+    <button type="button" class="icon-btn lb__close" aria-label="Close" data-lb-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb__stage" data-lb-stage>
+    <div class="lb__frame" data-lb-frame>
+      <img class="lb__img" alt="" data-lb-img />
+      <div class="lb__media" data-lb-media hidden></div>
+      <p class="lb__vid" data-lb-vid hidden><span aria-hidden="true"></span>Video placeholder: the clip will be added from /admin</p>
+    </div>
+  </div>
+  <button type="button" class="icon-btn lb__nav lb__prev" aria-label="Previous" data-lb-prev>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="icon-btn lb__nav lb__next" aria-label="Next" data-lb-next>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb__bot">
+    <div>
+      <p id="lb-cap" class="lb__cap" data-lb-cap></p>
+      <p class="lb__credit" data-lb-credit></p>
+    </div>
+    <button type="button" class="btn btn--ghost lb__zoom" aria-pressed="false" data-lb-zoom>Zoom 2×</button>
+  </div>
+</div>
+
+<script type="application/json" id="gallery-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+<script>import '@/scripts/gallery/gallery';</script>

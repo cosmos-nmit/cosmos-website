@@ -1,0 +1,62 @@
+---
+/* 02 · Highlights: the current project (CAD render + count-up stats) and the events log. */
+import type { EventItem } from '@/lib/types';
+
+interface Stat { value: number; label: string; suffix?: string; decimals?: number }
+interface Props { droneName: string; mission?: string; stats: Stat[]; events: EventItem[] }
+const { droneName, mission = "ISDC'27", stats, events } = Astro.props;
+const past = events.filter((e) => !e.upcoming).sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+const upcoming = events.filter((e) => e.upcoming).sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+const years = [...new Set(past.map((e) => e.isoDate.slice(0, 4)))];
+const pastLabel = years.length === 1 ? `${years[0]} events` : 'Past events';
+---
+<section class="section" aria-labelledby="hl-h">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">02 · Highlights</p>
+      <h2 id="hl-h" class="h2">What's on the bench</h2>
+    </div>
+    <article class="project" data-reveal>
+      <div class="project__plate">
+        <img src="/media/brand/drone-cad-800.webp" srcset="/media/brand/drone-cad-800.webp 800w, /media/brand/drone-cad.webp 1492w" sizes="(min-width: 900px) 58vw, 100vw" alt="CAD render of the COSMOS quadcopter: an X-frame with carbon-fibre arms, a 3D-printed central fuselage and four motor pods" width="1492" height="1040" loading="lazy" decoding="async">
+        <span class="corner" style="top:10px;left:12px" aria-hidden="true">FIG. 01 · CAD</span>
+        <span class="corner" style="bottom:10px;right:12px" aria-hidden="true">REV · FABRICATION</span>
+      </div>
+      <div class="project__body">
+        <p class="label label--plain"><i class="dot" aria-hidden="true"></i> Current project · {mission}</p>
+        <h3 class="h3">{droneName}</h3>
+        <p>An X-frame quadcopter of about 1.8 kg, with carbon-fibre arms, a 3D-printed fuselage and a Pixhawk 6C Mini running ArduPilot. It is built for two missions: atmospheric science and non-contact solar-panel cleaning.</p>
+        <a class="btn btn--ghost" href="/isdc-2027">Open the build breakdown <i class="dot" aria-hidden="true"></i></a>
+      </div>
+    </article>
+    <div class="stats">
+      {stats.map((s) => (
+        <div class="stat" data-reveal>
+          <b data-count={s.value} data-dec={s.decimals ?? 0} data-suf={s.suffix ?? ''}>{s.value.toFixed(s.decimals ?? 0)}{s.suffix ?? ''}</b>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+    {past.length > 0 && (
+      <div class="events" data-reveal>
+        <h3 class="label">{pastLabel}</h3>
+        <ul class="log">
+          {past.map((e) => (
+            <li><time datetime={e.isoDate}>{e.date}</time><strong>{e.name}</strong>{e.metric ? <span class="m"><b>{e.metric}</b>{e.metricLabel}</span> : <span class="m" />}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {upcoming.length > 0 && (
+      <div class="upcoming" data-reveal>
+        <h3 class="label">Upcoming</h3>
+        <ul class="log">
+          {upcoming.map((e) => (
+            <li><time datetime={e.isoDate}>{e.date}</time><strong>{e.name}</strong><span class="m">Planned</span></li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <p class="events__more" data-reveal><a class="tlink" href="/events">All events →</a></p>
+  </div>
+</section>

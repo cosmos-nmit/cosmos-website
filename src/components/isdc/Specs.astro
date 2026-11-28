@@ -1,0 +1,16 @@
+---
+/* 03 · Spec readout. */
+import { drone } from '@/content/seed/drone';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section section--alt" id="specs" aria-labelledby="specs-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">03 · Spec readout</p>
+      <h2 id="specs-title" class="h2">Datasheet</h2>
+    </div>
+    <dl class="spec-grid" data-reveal>
+      {drone.specs.map(([k, v], i) => <div><dt>{k} <i aria-hidden="true">S-{pad(i + 1)}</i></dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>

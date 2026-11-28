@@ -1,0 +1,46 @@
+---
+/* 02 · Build breakdown: pinned scroll scene with a lazily loaded Three.js drone that explodes,
+   with callouts tracking their parts. Fallback (reduced motion, low power, no WebGL, load failure):
+   the CAD render with numbered hotspots. */
+import { partItems, callouts } from '@/scripts/isdc/parts';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="breakdown" id="breakdown" aria-labelledby="bd-title">
+  <div class="scene" data-mode="pending">
+    <div class="scene-stage">
+      <canvas class="scene-canvas" aria-hidden="true"></canvas>
+      <svg class="scene-lines" aria-hidden="true"></svg>
+      <div class="scene-labels" aria-hidden="true"></div>
+      <figure class="cad-fallback">
+        <div class="cad-wrap">
+          <img src="/media/brand/drone-cad.webp" srcset="/media/brand/drone-cad-800.webp 800w, /media/brand/drone-cad.webp 1492w" sizes="(max-width: 900px) 100vw, 64vw" width="1492" height="1040" alt="CAD render of the drone with numbered markers on each part." loading="lazy" decoding="async">
+          <span class="corner c-tl" aria-hidden="true">Fig. 02 · CAD</span><span class="corner c-br" aria-hidden="true">Sheet 1 of 1</span>
+          <div class="hotspots">
+            {callouts.map((c, i) => (
+              <button type="button" class="hotspot" style={`left:${c.x * 100}%;top:${c.y * 100}%`} aria-expanded="false" aria-describedby="hs-pop" data-i={i} aria-label={c.title}>{pad(i + 1)}</button>
+            ))}
+            <div class="hotspot-pop" id="hs-pop" role="tooltip" hidden></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <div class="scene-hud">
+      <div class="scene-head">
+        <p class="label">02 · Build breakdown</p>
+        <h2 id="bd-title" class="h2">Airframe, exploded</h2>
+        <p class="scene-hint" aria-hidden="true"><span class="sh-3d">Scroll to orbit and explode the airframe</span><span class="sh-2d">Select a marker to inspect a part</span></p>
+      </div>
+      <div class="seq" aria-hidden="true">
+        <div class="seq-row" data-seq="0"><span>Seq 01</span><span>Orbit</span></div>
+        <div class="seq-row" data-seq="1"><span>Seq 02</span><span>Explode</span></div>
+        <div class="seq-row" data-seq="2"><span>Seq 03</span><span>Identify</span></div>
+        <div class="seq-bar"><span></span></div>
+        <div class="seq-read"><span>Progress</span><span class="seq-pct">000%</span></div>
+      </div>
+      <ol class="parts-index" aria-label="Parts">
+        {partItems.map((it) => <li data-id={it.id}><b>{it.title}</b><span>{it.text}</span></li>)}
+      </ol>
+    </div>
+  </div>
+  <script type="application/json" id="drone-data" set:html={JSON.stringify({ items: partItems, callouts })} />
+</section>

@@ -1,0 +1,42 @@
+---
+/* IRoC-U 2026 · ASCEND: the same showcase structure as /isdc-2027. Exploded 3D build breakdown (hairline
+   drawing fallback), mission phases, architecture, specs, novelty, twin-sortie timeline, failsafes,
+   components and a CTA. Facts come from the team's proposal (src/content/seed/iroc.ts); no dates, venue,
+   outcome, costs or team ID are stated. No Event JSON-LD: the event dates are unknown. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/iroc/Hero.astro';
+import Breakdown from '@/components/iroc/Breakdown.astro';
+import Phases from '@/components/iroc/Phases.astro';
+import Architecture from '@/components/iroc/Architecture.astro';
+import Specs from '@/components/iroc/Specs.astro';
+import Novelty from '@/components/iroc/Novelty.astro';
+import Sorties from '@/components/iroc/Sorties.astro';
+import Failsafe from '@/components/iroc/Failsafe.astro';
+import Cta from '@/components/iroc/Cta.astro';
+import { getCompetition } from '@/lib/content';
+import { ascend } from '@/content/seed/iroc';
+import '@/styles/isdc.css';
+import '@/styles/iroc.css';
+
+const c = await getCompetition('iroc-u-2026');
+const shortName = c?.shortName ?? 'IRoC-U 2026';
+const name = c?.name ?? 'ISRO Robotics Challenge – URSC 2026';
+---
+<BaseLayout
+  title={`${shortName} · ASCEND`}
+  description={`ASCEND, Team COSMOS's autonomous micro-UAV for the ${name}: GPS-denied navigation on a Jetson Orin Nano and Pixhawk 6C Mini, vision-aligned docking and a twin-sortie mission plan.`}
+>
+  <Hero shortName={shortName} name={name} organiser={c?.organiser} statusNote={c?.statusNote} pills={ascend.pills} line={ascend.line} intro={ascend.intro} />
+  <Breakdown />
+  <Phases />
+  <Architecture />
+  <Specs />
+  <Novelty />
+  <Sorties />
+  <Failsafe />
+  <Cta />
+</BaseLayout>
+
+<script>
+  import '@/scripts/iroc/page';
+</script>

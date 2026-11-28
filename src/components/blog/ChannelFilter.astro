@@ -1,0 +1,41 @@
+---
+/* Sticky "channel" filter: All + POST_TAGS with counts, and a client-side search box.
+   Links/form work without JS (they reload /blog); listing.ts turns them into instant filters. */
+import type { Post } from '@/lib/types';
+import { POST_TAGS } from '@/lib/types';
+import { pad2 } from './util';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const channels = [
+  { tag: '', name: 'All', count: posts.length },
+  ...POST_TAGS.map((t) => ({ tag: t, name: t, count: posts.filter((p) => p.tags.includes(t)).length })),
+];
+---
+<aside class="ml-ch" aria-label="Filter the Mission Log">
+  <form class="ml-ch__search" role="search" action="/blog" method="get" data-ml-search>
+    <label class="ml-ch__k mono" for="ml-q">Search the log</label>
+    <div class="ml-ch__field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      <input id="ml-q" name="q" type="search" placeholder="Title, topic, tag…" autocomplete="off" spellcheck="false" />
+    </div>
+  </form>
+  <p class="ml-ch__k mono" id="ml-ch-k">Channels</p>
+  <ul class="ml-ch__list" aria-labelledby="ml-ch-k">
+    {channels.map((c) => (
+      <li>
+        <a
+          class="ml-ch__item"
+          href={c.tag ? `/blog?tag=${encodeURIComponent(c.tag)}` : '/blog'}
+          data-channel={c.tag}
+          aria-current={c.tag === '' ? 'true' : undefined}
+          aria-disabled={c.count === 0 ? 'true' : undefined}
+        >
+          <span class="ml-ch__name">{c.name}</span>
+          <span class="ml-ch__n mono" aria-label={`${c.count} posts`}>{pad2(c.count)}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="ml-ch__rss mono"><a class="tlink" href="/rss.xml">RSS feed</a></p>
+</aside>

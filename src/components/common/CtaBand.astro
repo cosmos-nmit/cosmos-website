@@ -1,0 +1,30 @@
+---
+/* Closing call-to-action band, shared by the secondary pages. */
+interface Link { href: string; label: string; download?: boolean }
+interface Props { label?: string; title: string; text?: string; primary: Link; secondary?: Link; id?: string }
+const { label = 'Next step', title, text, primary, secondary, id = 'cta-title' } = Astro.props;
+const ext = (h: string) => /^https?:/.test(h);
+---
+<section class="cta section" aria-labelledby={id}>
+  <div class="wrap grid12">
+    <p class="label cta__label">{label}</p>
+    <div class="cta__body" data-reveal>
+      <h2 id={id} class="h2">{title}</h2>
+      {text && <p class="lede">{text}</p>}
+      <div class="cta__btns">
+        <a class="btn" href={primary.href} download={primary.download || undefined} rel={ext(primary.href) ? 'noopener' : undefined}>{primary.label} <span class="dot" aria-hidden="true"></span></a>
+        {secondary && <a class="btn btn--ghost" href={secondary.href} rel={ext(secondary.href) ? 'noopener' : undefined}>{secondary.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { border-top: 1px solid var(--line); }
+  .cta__label { grid-column: 1 / 4; align-self: start; padding-top: .6em; }
+  .cta__body { grid-column: 4 / 12; display: grid; gap: var(--s-5); }
+  .cta__body .h2 { max-width: 20ch; }
+  .cta__body .lede { margin: 0; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  @media (max-width: 899px) { .cta__label, .cta__body { grid-column: 1 / -1; } .cta__label { margin-bottom: var(--s-4); } }
+</style>

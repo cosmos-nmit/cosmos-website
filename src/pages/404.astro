@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getNextMission } from '@/lib/content';
+const mission = await getNextMission();
+const orbit = 'M60,170 a170,62 0 1,0 340,0 a170,62 0 1,0 -340,0';
+---
+<BaseLayout title="Lost in space" description="This page drifted out of orbit." noindex>
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="wrap grid12">
+      <div class="lost__txt">
+        <p class="label">Error 404 · Signal lost</p>
+        <h1 id="lost-title" class="lost__h1">Lost in space</h1>
+        <p class="lede">The page you were looking for has drifted out of orbit, or never launched. Here are a few ways back to mission control.</p>
+        <ul class="lost__links" role="list">
+          <li><a class="btn" href="/">Back to home <span class="dot" aria-hidden="true"></span></a></li>
+          <li><a class="btn btn--ghost" href={mission ? `/${mission.slug}` : '/isdc-2027'}>{mission?.shortName ?? "ISDC'27"} mission</a></li>
+          <li><a class="btn btn--ghost" href="/gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <figure class="lost__art" aria-hidden="true">
+        <svg viewBox="0 0 460 340" fill="none" data-lost-svg>
+          <!-- survey grid -->
+          <g class="lost__grid">
+            {Array.from({ length: 9 }, (_, i) => <line x1={i * 57.5} y1="0" x2={i * 57.5} y2="340" />)}
+            {Array.from({ length: 7 }, (_, i) => <line x1="0" y1={i * 56.7} x2="460" y2={i * 56.7} />)}
+          </g>
+          <!-- planet with a tilted orbit -->
+          <path d={orbit} class="lost__orbit" />
+          <circle cx="230" cy="170" r="58" class="lost__planet" />
+          <path d="M176 152 q54 -18 108 0" class="lost__lat" />
+          <path d="M174 182 q56 16 112 0" class="lost__lat" />
+          <path d="M60,170 a170,62 0 1,0 340,0" class="lost__orbit lost__orbit--front" />
+          <!-- the expected position: an empty reticle -->
+          <g class="lost__ret" transform="translate(372 120)">
+            <circle r="11" />
+            <line x1="-18" y1="0" x2="-13" y2="0" /><line x1="13" y1="0" x2="18" y2="0" />
+            <line x1="0" y1="-18" x2="0" y2="-13" /><line x1="0" y1="13" x2="0" y2="18" />
+          </g>
+          <text x="388" y="96" class="lost__tag">EXPECTED</text>
+          <!-- the drifting marker, off its orbit -->
+          <g class="lost__drift">
+            <circle r="6" class="lost__dot" />
+            <circle r="13" class="lost__halo" />
+            <animateMotion dur="26s" repeatCount="indefinite" rotate="0"
+              path="M88,236 C140,300 250,318 330,288 C410,258 430,190 396,150 C360,110 300,96 250,92 C170,86 70,120 60,170 C54,200 66,220 88,236 Z" />
+          </g>
+          <text x="20" y="326" class="lost__tag">SECTOR ??? · NO FIX</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { ORB } from '@/scripts/runtime';
+  // Reduced motion: hold the illustration still (SMIL isn't covered by the CSS media query).
+  const svg = document.querySelector<SVGSVGElement>('[data-lost-svg]');
+  if (svg && ORB.rm) { svg.pauseAnimations(); svg.setCurrentTime(6); }
+</script>
+
+<style>
+  .lost { padding-block: clamp(48px, 8vw, 120px) var(--section); }
+  .lost .grid12 { align-items: center; row-gap: var(--s-7); }
+  .lost__txt { grid-column: 1 / 6; display: grid; gap: var(--s-5); }
+  .lost__h1 { font-size: var(--fs-3xl); font-weight: 300; letter-spacing: -.035em; }
+  .lost__txt .lede { margin: 0; }
+  .lost__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .lost__art { grid-column: 7 / -1; margin: 0; color: var(--ink); }
+  .lost__art svg { width: 100%; height: auto; overflow: visible; }
+  .lost__grid line { stroke: currentColor; stroke-opacity: .08; }
+  .lost__planet { fill: var(--bg-alt); stroke: currentColor; stroke-opacity: .5; }
+  .lost__lat { stroke: currentColor; stroke-opacity: .2; }
+  .lost__orbit { stroke: currentColor; stroke-opacity: .32; stroke-dasharray: 2 5; }
+  .lost__orbit--front { stroke-dasharray: none; stroke-opacity: .45; }
+  .lost__ret circle, .lost__ret line { stroke: currentColor; stroke-opacity: .6; }
+  .lost__dot { fill: var(--signal); }
+  .lost__halo { stroke: var(--signal); stroke-opacity: .45; }
+  .lost__tag { font: 400 10px var(--f-mono); letter-spacing: .1em; fill: var(--ink-2); }
+  @media (max-width: 899px) { .lost__txt, .lost__art { grid-column: 1 / -1; } .lost__art { max-width: 520px; } }
+</style>

@@ -1,0 +1,68 @@
+---
+/* ISDC'27 / our drone: exploded 3D build breakdown (CAD fallback), specs, mission schematics,
+   build Gantt, components, comms, the mandatory SPROS/ISDC block and a CTA. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/isdc/Hero.astro';
+import Breakdown from '@/components/isdc/Breakdown.astro';
+import Specs from '@/components/isdc/Specs.astro';
+import Missions from '@/components/isdc/Missions.astro';
+import Timeline from '@/components/isdc/Timeline.astro';
+import Hardware from '@/components/isdc/Hardware.astro';
+import Spros from '@/components/isdc/Spros.astro';
+import Cta from '@/components/isdc/Cta.astro';
+import { getCompetition, getSettings } from '@/lib/content';
+import { drone } from '@/content/seed/drone';
+import { fmtRange } from '@/scripts/isdc/dates';
+import '@/styles/isdc.css';
+
+const [c, settings] = await Promise.all([getCompetition('isdc-2027'), getSettings()]);
+const shortName = c?.shortName ?? "ISDC'27";
+const startDate = c?.startDate ?? '2027-02-01';
+const endDate = c?.endDate ?? '2027-02-02';
+const venue = c?.venue ?? 'Dayananda Sagar University, Bengaluru';
+const dates = fmtRange(startDate, endDate);
+const weeks = Math.max(...drone.timeline.map((t) => t.e));
+const auwStat = drone.stats.find((s) => s.label === 'All-up weight');
+const auw = auwStat ? `≈ ${auwStat.value.toFixed(auwStat.decimals ?? 0)}${auwStat.suffix ?? ''} AUW` : 'AUW TBC';
+
+const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: c?.name ?? 'SPROS International Space Drone Challenge 2027',
+  alternateName: 'ISDC 2027 finals',
+  description: c?.summary ?? 'The finals of the SPROS International Space Drone Challenge 2027.',
+  startDate,
+  endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: venue,
+    address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+  },
+  organizer: { '@type': 'Organization', name: c?.organiser ?? 'Space Robotics Society (SPROS)', url: 'https://roverchallenge.org/isdc' },
+  performer: { '@type': 'Organization', name: 'Team COSMOS', url: site.href },
+  image: [new URL('/media/brand/drone-cad.jpg', site).href],
+  url: new URL('/isdc-2027', site).href,
+};
+---
+<BaseLayout
+  title={`${shortName} · Our drone`}
+  description={`The Team COSMOS quadcopter for the SPROS International Space Drone Challenge 2027: exploded build breakdown, specs, missions and the ${weeks}-week plan. Finals ${dates}, ${venue}.`}
+  image="/media/brand/drone-cad.jpg"
+  jsonLd={eventLd}
+>
+  <Hero shortName={shortName} dates={dates} venue={venue} statusNote={c?.statusNote} droneName={drone.name} auw={auw} week={drone.currentWeek} weeks={weeks} />
+  <Breakdown />
+  <Specs />
+  <Missions />
+  <Timeline />
+  <Hardware />
+  <Spros dates={dates} venue={venue} hashtags={settings.hashtags} />
+  <Cta shortName={shortName} />
+</BaseLayout>
+
+<script>
+  import '@/scripts/isdc/page';
+</script>

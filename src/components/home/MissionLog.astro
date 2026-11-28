@@ -1,0 +1,44 @@
+---
+/* 04 · Mission Log: the three latest posts. */
+import type { Post } from '@/lib/types';
+import { imgUrl, imgSrcset } from '@/lib/content';
+import { fmtShort } from '@/scripts/isdc/dates';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+/* Seed gallery images ship with an -800 rendition; use it for card-sized covers. */
+const withSmall = (p: Post) => {
+  const c = p.cover;
+  if (!c.sanity && /^\/media\/gallery\/[^/]+\.jpg$/.test(c.src) && !/-800\.jpg$/.test(c.src)) return { ...c, src800: c.src.replace(/\.jpg$/, '-800.jpg') };
+  return c;
+};
+---
+{posts.length > 0 && (
+  <section class="section" aria-labelledby="log-h">
+    <div class="wrap grid12">
+      <div class="sec-head" data-reveal>
+        <p class="label">04 · Mission Log</p>
+        <h2 id="log-h" class="h2">Notes from the lab</h2>
+      </div>
+      <ul class="posts">
+        {posts.map((p, i) => {
+          const c = withSmall(p);
+          return (
+            <li class="post" data-reveal>
+              <a class="post__link" href={`/blog/${p.slug}`}>
+                <div class="post__img">
+                  <img src={imgUrl(c, 800)} srcset={imgSrcset(c)} sizes="(min-width: 900px) 30vw, 100vw" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                  <span class="post__no" aria-hidden="true">LOG {String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="post__meta"><time datetime={p.publishedAt}>{fmtShort(p.publishedAt)}</time>{p.tags[0] && <span>{p.tags[0]}</span>}</div>
+                <h3 class="post__t">{p.title}</h3>
+                <p>{p.excerpt}</p>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="posts__more" data-reveal><a class="btn btn--ghost" href="/blog">Read the Mission Log <i class="dot" aria-hidden="true"></i></a></p>
+    </div>
+  </section>
+)}

@@ -1,0 +1,71 @@
+---
+/* 03 · Mission phases: a plan-view arena schematic that lights up step by step as the four phases scroll past
+   (same mechanics and styles as the ISDC mission schematics). */
+import { ascend } from '@/content/seed/iroc';
+const steps = ascend.phases;
+const lawn = 'M120 210 H190 V80 H260 V340 H330 V80 H400 V340 H470 V80 H540 V340 H610 V80 H670 V200';
+---
+<section class="section" id="phases" aria-labelledby="phases-title">
+  <div class="wrap">
+    <div class="grid12"><div class="sec-head" data-reveal>
+      <p class="label">03 · Mission phases</p>
+      <h2 id="phases-title" class="h2">Seed, search, detect, dock</h2>
+      <p class="lede">No GNSS, no pseudolites, no reflectors. ASCEND flies four autonomous phases in a Mars-like arena; scroll through them and the schematic lights up one phase at a time.</p>
+    </div></div>
+
+    <article class="mission" data-mission="ascend" aria-labelledby="m-asc">
+      <div class="mission-fig">
+        <div class="schem" data-active="0">
+          <div class="schem-head"><span>MSN · ASCEND · Plan view</span><span class="schem-step">Step 0/{steps.length}</span></div>
+          <svg viewBox="0 0 720 420" role="img" aria-labelledby="asc-svg-t">
+            <title id="asc-svg-t">Mission schematic in plan view: seed images download at the base, a lawnmower search pattern across the arena inside a geofence, three targets logged relative to the start point, and the return to land on the base dock.</title>
+            <g class="ax">
+              <rect x="140" y="40" width="560" height="340" />
+              <rect class="guide" x="154" y="54" width="532" height="312" />
+              <text x="690" y="34" text-anchor="end">ARENA · GPS-DENIED</text>
+              <text x="680" y="400" text-anchor="end">GEOFENCE 1 M INSIDE WALL</text>
+              <rect x="40" y="170" width="80" height="80" />
+              <g class="aruco"><rect x="62" y="192" width="36" height="36" /><rect x="68" y="198" width="10" height="10" /><rect x="82" y="212" width="10" height="10" /><rect x="68" y="214" width="6" height="8" /></g>
+              <text x="80" y="268" text-anchor="middle">BASE · DOCK</text>
+              <line x1="80" y1="160" x2="80" y2="150" /><text x="80" y="144" text-anchor="middle">0, 0</text>
+            </g>
+            <g class="st st1">
+              <path class="wave" d="M128 186 q 10 -12 0 -24 M138 194 q 18 -20 0 -40 M148 202 q 26 -28 0 -56" />
+              <g class="seeds"><rect x="24" y="60" width="16" height="16" /><rect x="44" y="60" width="16" height="16" /><rect x="64" y="60" width="16" height="16" /><rect x="84" y="60" width="16" height="16" /><rect x="104" y="60" width="16" height="16" /></g>
+              <line class="tick" x1="72" y1="80" x2="72" y2="168" />
+              <text class="strong" x="24" y="52">SEED IMAGES ⇣ WI-FI</text>
+              <g class="drone-ico" transform="translate(80 210)"><rect x="-12" y="-4" width="24" height="8" /><line x1="-22" y1="-7" x2="-5" y2="-7" /><line x1="5" y1="-7" x2="22" y2="-7" /></g>
+            </g>
+            <g class="st st2">
+              <path class="path draw" pathLength="1" d={lawn} />
+              <text x="196" y="72">VIO + LIDAR + FLOW</text>
+            </g>
+            <g class="st st3">
+              <g class="rock"><path d="M290 150 l12 -14 l16 4 l6 14 l-10 10 l-18 -2 z" /><path d="M472 290 l14 -10 l14 6 l2 14 l-16 6 l-14 -6 z" /><path d="M604 126 l10 -12 l18 2 l6 14 l-14 8 l-16 -4 z" /></g>
+              <g class="bracket"><path d="M280 128 h8 m-8 0 v8 M334 128 h-8 m8 0 v8 M280 172 h8 m-8 0 v-8 M334 172 h-8 m8 0 v-8" /><path d="M462 272 h8 m-8 0 v8 M512 272 h-8 m8 0 v8 M462 314 h8 m-8 0 v-8 M512 314 h-8 m8 0 v-8" /><path d="M594 102 h8 m-8 0 v8 M648 102 h-8 m8 0 v8 M594 146 h8 m-8 0 v-8 M648 146 h-8 m8 0 v-8" /></g>
+              <text class="strong" x="340" y="146">T1 · X, Y</text><text class="strong" x="418" y="332">T2 · X, Y</text><text class="strong" x="560" y="164">T3 · X, Y</text>
+              <text x="250" y="398">LOGGED REL. START · IMAGE CAPTURED</text>
+            </g>
+            <g class="st st4">
+              <path class="path draw" pathLength="1" d="M670 200 C 560 250, 300 260, 120 214" />
+              <circle class="target-ring" cx="80" cy="210" r="30" />
+              <line class="cross" x1="40" y1="210" x2="120" y2="210" /><line class="cross" x1="80" y1="170" x2="80" y2="250" />
+              <text class="strong" x="24" y="296">ARUCO LANDING</text>
+              <text x="24" y="314">CHARGE · LOG</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="mission-copy">
+        <header class="mission-head">
+          <p class="label label--plain">MSN · ASCEND</p>
+          <h3 id="m-asc" class="h3">Four autonomous phases</h3>
+          <p>The system works as a “swarm expedition” unit, putting endurance, onboard edge computing and precise state estimation ahead of raw speed.</p>
+        </header>
+        <ol class="msteps">
+          {steps.map((s) => <li class="mstep"><h4>{s.t}</h4><p>{s.d}</p></li>)}
+        </ol>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+/* 09 · Support the mission. */
+interface Props { shortName: string }
+const { shortName } = Astro.props;
+---
+<section class="section section--alt" aria-labelledby="cta-title">
+  <div class="wrap grid12">
+    <div class="cta" data-reveal>
+      <div>
+        <p class="label">09 · Support the mission</p>
+        <h2 id="cta-title" class="h3">Help us reach the {shortName} field</h2>
+        <p>Parts, test time and travel all count. Talk to us about sponsoring, or join the crew.</p>
+        <div class="cta__row">
+          <a class="btn" href="/sponsors">Sponsor the build <i class="dot" aria-hidden="true"></i></a>
+          <a class="tlink" href="/join">Join the crew →</a>
+        </div>
+      </div>
+      <div>
+        <p class="label">From the lab</p>
+        <h3 class="h3">See the build log</h3>
+        <p>Photos from the {shortName} build, our 2026 events and the lab, and notes in the Mission Log.</p>
+        <div class="cta__row">
+          <a class="btn btn--ghost" href="/gallery">Open the gallery</a>
+          <a class="tlink" href="/blog">Mission Log →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

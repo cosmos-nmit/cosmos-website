@@ -1,0 +1,22 @@
+---
+/* 03 · The challenge: a short SPROS / ISDC teaser (the full block lives on /isdc-2027). */
+interface Props { dates: string; venue?: string; hashtags: string[] }
+const { dates, venue, hashtags } = Astro.props;
+---
+<section class="section section--alt" aria-labelledby="spros-h">
+  <div class="wrap grid12">
+    <article class="cite" data-reveal>
+      <div class="cite__ref" aria-hidden="true">[ISDC]</div>
+      <div class="cite__body">
+        <p class="label label--plain">03 · The challenge</p>
+        <h2 id="spros-h">SPROS International Space Drone Challenge 2027</h2>
+        <p>Student teams fly drones through Mars-style science and technology missions. Our finals are on {dates}{venue && <> at {venue}</>}.</p>
+        <div class="cite__links">
+          <a class="btn btn--ghost" href="https://roverchallenge.org/isdc" rel="noopener">roverchallenge.org/isdc ↗</a>
+          <a class="tlink" href="/isdc-2027">Our ISDC'27 drone →</a>
+        </div>
+        <ul class="tags" aria-label="Hashtags">{hashtags.map((h) => <li>{h}</li>)}</ul>
+      </div>
+    </article>
+  </div>
+</section>

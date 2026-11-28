@@ -1,0 +1,51 @@
+---
+/* Mission Log card: cover, tag chips, mono date, title, reading time.
+   Carries data-* used by the client-side filter (src/scripts/blog/listing.ts). */
+import type { Post } from '@/lib/types';
+import { coverSrc, coverSrcset, stampDate, pad3, pad2 } from './util';
+
+interface Props {
+  post: Post;
+  logNo: number;
+  headingLevel?: 'h2' | 'h3';
+  /** listing-only flags */
+  featured?: boolean;
+  more?: boolean;
+}
+const { post, logNo, headingLevel = 'h3', featured = false, more = false } = Astro.props;
+const H = headingLevel;
+const search = [post.title, post.excerpt, ...post.tags, post.subsystem ?? ''].join(' ').toLowerCase();
+const srcset = coverSrcset(post.cover);
+---
+<article
+  class:list={['ml-card', more && 'ml-card--more']}
+  data-post
+  data-slug={post.slug}
+  data-tags={post.tags.join('|')}
+  data-week={post.buildWeek ? String(post.buildWeek) : 'off'}
+  data-search={search}
+  data-featured={featured ? '' : undefined}
+  hidden={featured}
+>
+  <div class="ml-card__media">
+    <img
+      src={coverSrc(post.cover, 800)}
+      srcset={srcset}
+      sizes="(min-width: 1100px) 440px, (min-width: 700px) 45vw, 100vw"
+      alt=""
+      width={post.cover.w}
+      height={post.cover.h}
+      loading="lazy"
+      decoding="async"
+    />
+    {post.buildWeek && <span class="ml-card__wk mono" aria-hidden="true">W{pad2(post.buildWeek)}</span>}
+  </div>
+  <div class="ml-card__body">
+    <p class="ml-card__meta">
+      <span class="ml-chips">{post.tags.map((t) => <span class="ml-chip">{t}</span>)}</span>
+      <time class="mono" datetime={post.publishedAt}>{stampDate(post.publishedAt)}</time>
+    </p>
+    <H class="ml-card__title"><a href={`/blog/${post.slug}`}>{post.title}</a></H>
+    <p class="ml-card__foot mono"><span>Log {pad3(logNo)}</span><span>{post.readingMinutes} min read</span><span class="ml-card__arrow" aria-hidden="true">→</span></p>
+  </div>
+</article>

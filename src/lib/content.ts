@@ -1,6 +1,6 @@
 /* Content API used by every page. It fetches from Sanity when configured, and otherwise
    (or when a query fails or returns nothing) falls back to the local seed content. */
-import type { SiteSettings, Competition, Post, PressMention, Album, GalleryItem, Team, EventItem, Sponsor, Img } from './types';
+import type { HomePage, SiteSettings, Competition, Post, PressMention, Album, GalleryItem, Team, EventItem, Sponsor, Img } from './types';
 import { fetchSanity } from './sanity/client';
 import * as Q from './sanity/queries';
 import * as seed from '@/content/seed/core';
@@ -13,7 +13,18 @@ const or = <T>(v: T | null | undefined, fallback: T): T =>
 /* ---------- settings ---------- */
 export async function getSettings(): Promise<SiteSettings> {
   const s = await fetchSanity<SiteSettings>(Q.SETTINGS);
-  return { ...seed.settings, ...(s ?? {}) } as SiteSettings;
+  const clean = Object.fromEntries(Object.entries(s ?? {}).filter(([, v]) => v != null));
+  const merged = { ...seed.settings, ...clean } as SiteSettings;
+  if (!merged.nav?.length) merged.nav = seed.settings.nav;
+  if (!merged.memberCount) merged.memberCount = seed.settings.memberCount;
+  return merged;
+}
+
+/* ---------- home page ---------- */
+export async function getHome(): Promise<HomePage> {
+  const h = await fetchSanity<Partial<HomePage>>(Q.HOME);
+  const clean = Object.fromEntries(Object.entries(h ?? {}).filter(([, v]) => v != null && !(Array.isArray(v) && v.length === 0)));
+  return { ...seed.home, ...clean, sections: { ...seed.home.sections, ...(h?.sections ?? {}) } } as HomePage;
 }
 
 /* ---------- competitions ---------- */
