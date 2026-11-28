@@ -25,7 +25,7 @@ const weeks = Math.max(...drone.timeline.map((t) => t.e));
 const auwStat = drone.stats.find((s) => s.label === 'All-up weight');
 const auw = auwStat ? `≈ ${auwStat.value.toFixed(auwStat.decimals ?? 0)}${auwStat.suffix ?? ''} AUW` : 'AUW TBC';
 
-const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const site = Astro.site ?? new URL('https://cosmosnmit.vercel.app');
 const eventLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',

@@ -26,7 +26,7 @@ const showCountdown = !!c.countdownTo && c.status !== 'completed' && +new Date(c
 const idx = all.findIndex((x) => x.slug === c.slug);
 const others = all.filter((x) => x.slug !== c.slug);
 
-const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const site = Astro.site ?? new URL('https://cosmosnmit.vercel.app');
 const url = new URL(`/competitions/${c.slug}`, site).href;
 const ogImage = c.patch ? imgUrl(c.patch, 1200) : undefined;
 const jsonLd = {

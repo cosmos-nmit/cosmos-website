@@ -24,7 +24,7 @@ interface Props {
 const s = await getSettings();
 const { title, description = s.description, type = 'website', noindex = false, jsonLd, publishedTime } = Astro.props;
 const fullTitle = title ? `${title} · Team COSMOS` : `Team COSMOS · NMIT Space Robotics Society`;
-const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const site = Astro.site ?? new URL('https://cosmosnmit.vercel.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(Astro.props.image ?? (s.ogImage ? imgUrl(s.ogImage, 1200) : '/og-default.png'), site).href;
 

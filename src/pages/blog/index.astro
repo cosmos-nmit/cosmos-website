@@ -41,8 +41,8 @@ const jsonLd = {
   '@type': 'Blog',
   name: 'Team COSMOS · Mission Log',
   description: desc,
-  url: new URL('/blog', Astro.site ?? 'https://cosmos-nmit.vercel.app').href,
-  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.publishedAt, url: new URL(`/blog/${p.slug}`, Astro.site ?? 'https://cosmos-nmit.vercel.app').href })),
+  url: new URL('/blog', Astro.site ?? 'https://cosmosnmit.vercel.app').href,
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.publishedAt, url: new URL(`/blog/${p.slug}`, Astro.site ?? 'https://cosmosnmit.vercel.app').href })),
 };
 ---
 <BaseLayout title="Mission Log" description={desc} jsonLd={jsonLd}>

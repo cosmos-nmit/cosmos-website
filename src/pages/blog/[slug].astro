@@ -30,7 +30,7 @@ const i = all.findIndex((p) => p.slug === post.slug);
 const newer = i > 0 ? all[i - 1] : undefined;
 const older = i >= 0 && i < all.length - 1 ? all[i + 1] : undefined;
 
-const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const site = Astro.site ?? new URL('https://cosmosnmit.vercel.app');
 const url = new URL(`/blog/${post.slug}`, site).href;
 const ogImg = post.seo?.image ?? post.cover;
 const ogUrl = imgUrl(ogImg, 1200);
