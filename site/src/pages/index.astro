@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getNextMission } from '@/lib/content';
+const nm = await getNextMission();
+---
+<BaseLayout>
+  <section class="section"><div class="wrap"><p class="label">Foundation check</p><h1 class="h2" data-reveal>Student engineers, building robots for other worlds.</h1><p class="lede">Next mission: {nm?.shortName}</p></div></section>
+</BaseLayout>

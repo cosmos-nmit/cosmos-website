@@ -1,0 +1,32 @@
+---
+import { getSettings } from '@/lib/content';
+const s = await getSettings();
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap grid12 ftr__grid">
+    <div class="ftr__brand">
+      <img src="/media/brand/cosmos-logo-256.png" alt="" width="48" height="48" loading="lazy">
+      <p><strong>Team COSMOS</strong><br>NMIT Space Robotics Society<br>Nitte Meenakshi Institute of Technology, Bengaluru</p>
+    </div>
+    <div class="ftr__col"><h2>Follow</h2><ul>
+      <li><a class="tlink" href={s.instagram} rel="noopener">Instagram</a></li>
+      <li><a class="tlink" href={s.linkedin} rel="noopener">LinkedIn</a></li>
+      <li><a class="tlink" href="/rss.xml">RSS feed</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Contact</h2><ul>
+      <li><a class="tlink" href={`mailto:${s.email}`}>{s.email}</a></li>
+      <li><a class="tlink" href="/join">Join or sponsor</a></li>
+      <li><a class="tlink" href="/research">Research</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Mission</h2><ul>
+      <li><a class="tlink" href="/isdc-2027">ISDC'27</a></li>
+      <li><a class="tlink" href="/blog">Mission Log</a></li>
+      <li><a class="tlink" href="/gallery">Gallery</a></li>
+    </ul></div>
+    <div class="ftr__base">
+      <span>© {year} Team COSMOS · NMIT, Nitte (Deemed to be University)</span>
+      <span>{s.hashtags.join(' ')}</span>
+    </div>
+  </div>
+</footer>
