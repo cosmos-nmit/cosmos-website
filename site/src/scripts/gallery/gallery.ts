@@ -161,5 +161,8 @@ function init(data: GData) {
   /* ---------- init ---------- */
   const q = new URLSearchParams(location.search).get('album');
   setFilter(q && albumTitle[q] ? q : data.album, false);
-  setMode(richOK ? 'field' : 'grid');
+  /* Phones open in the light grid view (fast first load); the survey field is one tap away on the
+     view switch. Tablets and desktops open in the field. */
+  const phone = window.matchMedia('(max-width: 767px)').matches;
+  setMode(richOK && !phone ? 'field' : 'grid');
 }
