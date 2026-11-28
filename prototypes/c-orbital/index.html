@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team COSMOS · NMIT Space Robotics Society</title>
+<meta name="description" content="Team COSMOS, the NMIT Space Robotics Society, is building a quadcopter for the SPROS International Space Drone Challenge 2027.">
+<script>(function(){var t='light';try{t=localStorage.getItem('cosmos-c-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600;800&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/orbital.css">
+<link rel="icon" href="../shared/assets/cosmos-logo-256.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html"><img src="../shared/assets/cosmos-logo-256.png" alt="" width="34" height="34"><span>COSMOS</span><span class="sr-only">, home</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">About</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Team</a></li>
+        <li><a href="drone.html">ISDC'27</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Competitions</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Events</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Blog</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#sponsors">Sponsors</a></li>
+        <li><a href="index.html#join">Join</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+      <svg class="theme-ic-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="theme-ic-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO: brand first; ISDC'27 is a secondary card + orbit marker -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap grid12 hero__grid">
+      <div class="hero__copy">
+        <p class="label" data-reveal>Team COSMOS · NMIT Space Robotics Society</p>
+        <h1 id="hero-h" data-reveal>Student engineers, building robots for other worlds.</h1>
+        <p class="lede hero__lede" data-reveal>We design, build and fly space-robotics systems at Nitte Meenakshi Institute of Technology, Bengaluru.</p>
+        <div class="hero__ctas" data-reveal>
+          <a class="btn" href="#about">Explore our work <i class="dot" aria-hidden="true"></i></a>
+          <a class="btn btn--ghost" href="#join">Join the crew</a>
+        </div>
+        <aside class="nm" data-reveal aria-labelledby="nm-h">
+          <div class="nm__top">
+            <h2 id="nm-h" class="nm__k"><i class="dot" aria-hidden="true"></i>Next mission · ISDC'27</h2>
+            <span class="pill"><span data-c="status">In fabrication</span></span>
+          </div>
+          <div class="countdown" role="group" aria-label="Countdown to the ISDC 2027 finals">
+            <div><b data-cd="d" aria-hidden="true">--</b><span>Days</span></div>
+            <div><b data-cd="h" aria-hidden="true">--</b><span>Hrs</span></div>
+            <div><b data-cd="m" aria-hidden="true">--</b><span>Min</span></div>
+            <div><b data-cd="s" aria-hidden="true">--</b><span>Sec</span></div>
+            <p class="sr-only" data-cd-sr>Finals begin 1 February 2027, 09:00 IST.</p>
+          </div>
+          <div class="nm__foot">
+            <span><span data-c="finalsLabel">1–2 Feb 2027</span> · <span data-c="venue">Dayananda Sagar University, Bengaluru</span></span>
+            <a class="tlink" href="drone.html">View mission →</a>
+          </div>
+        </aside>
+      </div>
+
+      <figure class="hero__fig" style="margin:0">
+        <svg class="orbits" viewBox="-300 -300 600 600" role="img" aria-label="The COSMOS badge at the centre of concentric orbits, with the ISDC'27 marker travelling along an orbit">
+          <g class="p3"><g class="ticks"></g></g>
+          <g class="p1">
+            <line class="o-line o-faint o-draw" pathLength="1" x1="-300" y1="0" x2="300" y2="0"/>
+            <line class="o-line o-faint o-draw" pathLength="1" x1="0" y1="-300" x2="0" y2="300"/>
+            <circle class="o-line o-faint o-draw" pathLength="1" r="285"/>
+            <circle class="o-line o-draw" pathLength="1" r="230"/>
+            <circle class="o-line o-draw" pathLength="1" r="170"/>
+            <circle class="o-line o-faint o-dash" r="112"/>
+          </g>
+          <g class="p2">
+            <path class="o-line o-faint o-draw" pathLength="1" d="M -152.4 -88 A 176 60 30 1 1 152.4 88 A 176 60 30 1 1 -152.4 -88"/>
+            <path id="orbit-path" class="o-line o-draw" pathLength="1" d="M -237.8 77.3 A 250 95 -18 1 1 237.8 -77.3 A 250 95 -18 1 1 -237.8 77.3"/>
+          </g>
+          <g class="o-fade">
+            <text x="6" y="-289">000°</text><text x="289" y="-6" text-anchor="end">090°</text>
+            <text x="6" y="298">180°</text><text x="-289" y="-6">270°</text>
+            <text x="-226" y="-160">R 230</text><text x="120" y="150">R 170</text>
+          </g>
+          <image class="o-fade o-logo" href="../shared/assets/cosmos-logo-256.png" x="-74" y="-71" width="148" height="142.6"/>
+          <g class="o-marker o-fade" id="marker">
+            <circle class="halo" r="11"/><circle r="4.5"/>
+            <text x="14" y="4">ISDC'27</text>
+          </g>
+        </svg>
+        <figcaption class="orbit-label">Orbit 03 · Next mission: ISDC'27</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MISSION STATEMENT -->
+  <section class="section section--alt" id="about" aria-labelledby="about-h">
+    <div class="wrap grid12">
+      <div class="statement__k" data-reveal>
+        <p class="label">01 · Who we are</p>
+        <h2 id="about-h" class="sr-only">Who we are</h2>
+      </div>
+      <div class="statement__t" data-reveal>
+        <p>17 members across airframe, flight operations, electronics, software, sponsorship and outreach, working as one crew.</p>
+        <p><em>Right now that means one quadcopter, built over a 21-week plan, for the SPROS International Space Drone Challenge 2027.</em></p>
+      </div>
+      <div class="statement__foot" data-reveal>
+        <span>Nitte Meenakshi Institute of Technology · Bengaluru</span>
+        <a class="tlink" href="https://doi.org/10.1109/ICDSNS65743.2025.11168561" rel="noopener">Read our IEEE paper ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="section" aria-labelledby="hl-h">
+    <div class="wrap grid12">
+      <div class="sec-head" data-reveal>
+        <p class="label">02 · Highlights</p>
+        <h2 id="hl-h" class="h2">What's on the bench</h2>
+      </div>
+      <article class="project" data-reveal>
+        <div class="project__plate">
+          <img src="../shared/assets/drone-cad-800.webp" srcset="../shared/assets/drone-cad-800.webp 800w, ../shared/assets/drone-cad.webp 1492w" sizes="(min-width: 900px) 58vw, 100vw" alt="CAD render of the COSMOS quadcopter: an X-frame with carbon-fibre arms, a 3D-printed central fuselage and four motor pods" width="1492" height="1040" loading="lazy" decoding="async">
+          <span class="corner" style="top:10px;left:12px">FIG. 01 · CAD</span>
+          <span class="corner" style="bottom:10px;right:12px">REV · FABRICATION</span>
+        </div>
+        <div class="project__body">
+          <p class="label label--plain"><i class="dot" aria-hidden="true"></i> Current project · ISDC'27</p>
+          <h3 class="h3">Drone name TBC</h3>
+          <p>An X-frame quadcopter of about 1.8 kg, with carbon-fibre arms, a 3D-printed fuselage and a Pixhawk 6C Mini running ArduPilot. It is built for two missions: atmospheric science and non-contact solar-panel cleaning.</p>
+          <a class="btn btn--ghost" href="drone.html">Open the build breakdown <i class="dot" aria-hidden="true"></i></a>
+        </div>
+      </article>
+      <div class="stats" data-stats></div>
+      <div class="events" data-reveal>
+        <h3 class="label">2026 events</h3>
+        <ul class="log" data-events></ul>
+      </div>
+      <div class="upcoming" data-reveal>
+        <h3 class="label">Upcoming</h3>
+        <ul class="log" data-upcoming></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPROS TEASER -->
+  <section class="section section--alt" aria-labelledby="spros-h">
+    <div class="wrap grid12">
+      <article class="cite" data-reveal>
+        <div class="cite__ref" aria-hidden="true">[ISDC]</div>
+        <div class="cite__body">
+          <p class="label label--plain">03 · The challenge</p>
+          <h2 id="spros-h" style="margin-top:12px">SPROS International Space Drone Challenge 2027</h2>
+          <p>Student teams fly drones through Mars-style science and technology missions. Our finals are on 1–2 Feb 2027 at Dayananda Sagar University, Bengaluru.</p>
+          <a class="btn btn--ghost" href="https://roverchallenge.org/isdc" rel="noopener">roverchallenge.org/isdc ↗</a>
+          <ul class="tags" aria-label="Hashtags"><li>#SpaceRoboticsSociety</li><li>#ISDC2027</li><li>#SprosWeek</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section class="section" id="sponsors" aria-labelledby="sp-h">
+    <div class="wrap grid12">
+      <div class="sec-head" data-reveal>
+        <p class="label">04 · Partners</p>
+        <h2 id="sp-h" class="h2">Tools that make the build possible</h2>
+      </div>
+      <div class="sponsors" data-reveal>
+        <div class="sponsor"><span class="wm">SolidWorks</span><span class="t">Technical Partner</span></div>
+        <div class="sponsor"><span class="wm">Altium</span><span class="t">Technical Partner</span></div>
+        <div class="sponsor"><span class="wm">Ansys</span><span class="t">Technical Partner</span></div>
+        <a class="sponsor sponsor--you" href="#join"><span class="wm">Your logo here?</span><span class="t">Sponsor the mission →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section--alt" id="join" aria-labelledby="join-h">
+    <div class="wrap grid12">
+      <h2 id="join-h" class="sr-only">Join or sponsor</h2>
+      <div class="cta" data-reveal>
+        <div>
+          <p class="label">05 · Crew</p>
+          <h3 class="h3">Join the crew</h3>
+          <p>Pilots, CAD designers, electronics, software, outreach: there is a seat for every discipline.</p>
+          <a class="btn" href="mailto:cosmos.rai@nmit.ac.in?subject=Joining%20Team%20COSMOS">Write to us <i class="dot" aria-hidden="true"></i></a>
+        </div>
+        <div>
+          <p class="label">06 · Sponsors</p>
+          <h3 class="h3">Fuel the next mission</h3>
+          <p>Help put an NMIT drone into the ISDC 2027 finals, and your name on the frame.</p>
+          <a class="btn btn--ghost" href="mailto:cosmos.rai@nmit.ac.in?subject=Sponsoring%20Team%20COSMOS">Sponsorship enquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap grid12 ftr__grid">
+    <div class="ftr__brand">
+      <img src="../shared/assets/cosmos-logo-256.png" alt="" width="48" height="48" loading="lazy">
+      <p><strong>Team COSMOS</strong><br>NMIT Space Robotics Society<br>Nitte Meenakshi Institute of Technology, Bengaluru</p>
+    </div>
+    <div class="ftr__col"><h2>Follow</h2><ul>
+      <li><a class="tlink" href="https://www.instagram.com/cosmos.nmit/" rel="noopener">Instagram</a></li>
+      <li><a class="tlink" href="https://www.linkedin.com/company/cosmos-nmit/" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Contact</h2><ul>
+      <li><a class="tlink" href="mailto:cosmos.rai@nmit.ac.in">cosmos.rai@nmit.ac.in</a></li>
+      <li><a class="tlink" href="https://doi.org/10.1109/ICDSNS65743.2025.11168561" rel="noopener">IEEE paper</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Mission</h2><ul>
+      <li><a class="tlink" href="drone.html">ISDC'27</a></li>
+      <li><a class="tlink" href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div class="ftr__base">
+      <span>© <span data-year>2026</span> Team COSMOS · NMIT, Nitte (Deemed to be University)</span>
+      <span>#SpaceRoboticsSociety #ISDC2027 #SprosWeek</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/content.js" defer></script>
+<script src="../shared/vendor/gsap.min.js" defer></script>
+<script src="../shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/vendor/MotionPathPlugin.min.js" defer></script>
+<script src="../shared/vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/home.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Team COSMOS</title>
+<meta name="description" content="Photos from the Team COSMOS ISDC'27 build, 2026 events and the lab, in an orbital carousel.">
+<script>(function(){var t='light';try{t=localStorage.getItem('cosmos-c-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600;800&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/orbital.css">
+<link rel="icon" href="../shared/assets/cosmos-logo-256.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="index.html"><img src="../shared/assets/cosmos-logo-256.png" alt="" width="34" height="34"><span>COSMOS</span><span class="sr-only">, home</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">About</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Team</a></li>
+        <li><a href="drone.html">ISDC'27</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Competitions</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Events</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Blog</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="index.html#sponsors">Sponsors</a></li>
+        <li><a href="index.html#join">Join</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+      <svg class="theme-ic-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      <svg class="theme-ic-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="phero" aria-labelledby="g-h">
+    <div class="wrap grid12">
+      <p class="label" style="grid-column:1/-1" data-reveal>Gallery · Orbital carousel</p>
+      <h1 id="g-h" data-reveal>Frames in orbit</h1>
+      <p class="lede" data-reveal>The build log, our 2026 events and life in the lab. Turn the orbit to bring a frame to the front, or switch to the index for a contact sheet.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-label="Photos">
+    <div class="wrap">
+      <div class="g-bar">
+        <div class="chips" role="group" aria-label="Filter by album" data-chips></div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="ring" aria-pressed="true">Orbit</button>
+          <button type="button" data-view="grid" aria-pressed="false">Index · grid view</button>
+        </div>
+      </div>
+
+      <div class="ringview" data-ringview>
+        <div class="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo orbit. Left and right arrow keys rotate it, Enter opens the front photo." data-lenis-prevent>
+          <div class="stage__orbit" aria-hidden="true"></div>
+          <div class="stage__axis" aria-hidden="true"></div>
+          <div class="oring"></div>
+        </div>
+        <div class="focus-cap">
+          <span class="ctr" data-ctr>01 / 38</span>
+          <span class="cap" data-cap></span>
+          <span class="nav2">
+            <button class="icon-btn" type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+            <button class="icon-btn" type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+          </span>
+        </div>
+        <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="g-hint">Drag, scroll or use ← → to turn the orbit. Click the front photo to open it.</p>
+      </div>
+
+      <ul class="sheetgrid" data-grid hidden></ul>
+    </div>
+  </section>
+</main>
+
+<div class="lb" data-lb role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
+  <div class="lb__top">
+    <span data-lb-ctr>01 / 38</span>
+    <button class="icon-btn" type="button" data-lb-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb__view" data-lb-view>
+    <img class="lb__img" data-lb-img alt="">
+    <span class="lb__vid" data-lb-vid hidden>Video placeholder: no footage yet</span>
+  </div>
+  <div class="lb__bot">
+    <div><p id="lb-cap" style="margin:0" data-lb-cap></p><span class="cr" data-lb-cr></span></div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+
+<footer class="ftr">
+  <div class="wrap grid12 ftr__grid">
+    <div class="ftr__brand">
+      <img src="../shared/assets/cosmos-logo-256.png" alt="" width="48" height="48" loading="lazy">
+      <p><strong>Team COSMOS</strong><br>NMIT Space Robotics Society<br>Nitte Meenakshi Institute of Technology, Bengaluru</p>
+    </div>
+    <div class="ftr__col"><h2>Follow</h2><ul>
+      <li><a class="tlink" href="https://www.instagram.com/cosmos.nmit/" rel="noopener">Instagram</a></li>
+      <li><a class="tlink" href="https://www.linkedin.com/company/cosmos-nmit/" rel="noopener">LinkedIn</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Contact</h2><ul>
+      <li><a class="tlink" href="mailto:cosmos.rai@nmit.ac.in">cosmos.rai@nmit.ac.in</a></li>
+      <li><a class="tlink" href="https://doi.org/10.1109/ICDSNS65743.2025.11168561" rel="noopener">IEEE paper</a></li>
+    </ul></div>
+    <div class="ftr__col"><h2>Mission</h2><ul>
+      <li><a class="tlink" href="drone.html">ISDC'27</a></li>
+      <li><a class="tlink" href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div class="ftr__base">
+      <span>© <span data-year>2026</span> Team COSMOS · NMIT, Nitte (Deemed to be University)</span>
+      <span>#SpaceRoboticsSociety #ISDC2027 #SprosWeek</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/content.js" defer></script>
+<script src="../shared/assets/gallery/manifest.js" defer></script>
+<script src="../shared/vendor/gsap.min.js" defer></script>
+<script src="../shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/vendor/Flip.min.js" defer></script>
+<script src="../shared/vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/gallery.js" defer></script>
+</body>
+</html>

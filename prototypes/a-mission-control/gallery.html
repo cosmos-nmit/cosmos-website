@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Team COSMOS</title>
+<meta name="description" content="Photos from Team COSMOS: the ISDC'27 build log, FPV racing, SpaceVerse, the Deep Tech Innovation Summit and the lab.">
+<script>(function(){var t;try{t=localStorage.getItem('mc-theme')}catch(e){}document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]motion=reduce/.test(location.search))document.documentElement.classList.add('rm');})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+<link rel="icon" href="../shared/assets/cosmos-logo-256.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Team COSMOS, home">
+      <img src="../shared/assets/cosmos-logo.webp" alt="" width="38" height="38">
+      <span><span class="brand-word">COSMOS</span><span class="brand-sub">NMIT Space Robotics</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">About<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Team<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="drone.html">ISDC'27</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Competitions<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Events<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Blog<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Sponsors<span class="sr-only"> (Phase 3)</span></a></li>
+        <li><a href="#" aria-disabled="true" data-tip="Phase 3">Join<span class="sr-only"> (Phase 3)</span></a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to daylight console theme">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="bar b1" d="M4 7h16"/><path class="bar b2" d="M4 12h16"/><path class="bar b3" d="M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#" aria-disabled="true">About</a></li>
+      <li><a href="#" aria-disabled="true">Team</a></li>
+      <li><a href="drone.html">ISDC'27</a></li>
+      <li><a href="#" aria-disabled="true">Competitions</a></li>
+      <li><a href="#" aria-disabled="true">Events</a></li>
+      <li><a href="#" aria-disabled="true">Blog</a></li>
+      <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a href="#" aria-disabled="true">Sponsors</a></li>
+      <li><a href="#" aria-disabled="true">Join</a></li>
+    </ol>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="g-head grid-bg" aria-labelledby="g-title">
+    <div class="container">
+      <p class="log-label">Log 001 / <b>Field archive</b></p>
+      <div class="g-head-row">
+        <div>
+          <h1 id="g-title" class="g-title display">Gallery</h1>
+          <p class="lede">Build logs, race days and summits from the COSMOS crew. Drag the survey field to explore, or switch to the grid.</p>
+        </div>
+        <div class="view-toggle mono" role="group" aria-label="View">
+          <button type="button" class="vt-btn" data-view="field" aria-pressed="true">Survey field</button>
+          <button type="button" class="vt-btn" data-view="grid" aria-pressed="false">Grid view</button>
+        </div>
+      </div>
+      <div class="chips mono" role="group" aria-label="Filter by album"></div>
+      <p class="sr-only" id="g-live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="g-stage" aria-label="Photos">
+    <div class="field" data-lenis-prevent hidden>
+      <canvas class="field-canvas" aria-hidden="true"></canvas>
+      <div class="field-focus" tabindex="0" role="application" aria-roledescription="photo field" aria-label="Survey field. Arrow keys pan, Enter opens the photo nearest the centre. Grid view lists every photo."></div>
+      <div class="field-hud mono" aria-hidden="true">
+        <span class="fh-corner tl"></span><span class="fh-corner tr"></span><span class="fh-corner bl"></span><span class="fh-corner br"></span>
+        <div class="fh-reticle"></div>
+        <div class="fh-tl">
+          <span class="fh-sector">SECTOR E00 · N00</span>
+          <span class="fh-xy">X +0000 · Y +0000</span>
+        </div>
+        <div class="fh-tr"><span class="fh-count">38 FRAMES</span><span>13.1287° N · 77.5870° E</span></div>
+        <div class="fh-bl"><span class="fh-hint">Drag · Scroll · Arrow keys</span><span class="fh-cap"></span></div>
+        <div class="fh-map"><canvas width="168" height="108"></canvas><span>MINIMAP</span></div>
+      </div>
+    </div>
+    <div class="grid-view container">
+      <ul class="photo-grid"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
+  <div class="lb-backdrop"></div>
+  <div class="lb-top mono">
+    <span class="lb-count">01 / 38</span>
+    <span class="lb-album"></span>
+    <button type="button" class="icon-btn lb-close" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage">
+    <div class="lb-frame">
+      <img class="lb-img" alt="">
+      <span class="lb-video mono" hidden><span class="play" aria-hidden="true"></span>Video placeholder</span>
+    </div>
+  </div>
+  <button type="button" class="icon-btn lb-nav lb-prev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="icon-btn lb-nav lb-next" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="lb-foot">
+    <div>
+      <p id="lb-cap" class="lb-cap"></p>
+      <p class="lb-credit mono"></p>
+    </div>
+    <button type="button" class="btn btn--ghost lb-zoom" aria-pressed="false">Zoom 2×</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../shared/assets/cosmos-logo.webp" alt="" width="64" height="64" loading="lazy">
+        <div>
+          <p class="brand-word">TEAM COSMOS</p>
+          <p>NMIT Space Robotics Society · Nitte Meenakshi Institute of Technology (NMIT), Nitte (Deemed to be University), Bengaluru, India</p>
+        </div>
+      </div>
+      <div>
+        <h2>Channels</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/cosmos.nmit/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/cosmos-nmit/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:cosmos.rai@nmit.ac.in">cosmos.rai@nmit.ac.in</a></li>
+          <li><a href="https://doi.org/10.1109/ICDSNS65743.2025.11168561" rel="noopener">IEEE paper</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Signal</h2>
+        <ul class="hashtags"><li>#SpaceRoboticsSociety</li><li>#ISDC2027</li><li>#SprosWeek</li></ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© Team COSMOS · NMIT, Bengaluru</span>
+      <span>13.1287° N · 77.5870° E</span>
+      <span>Prototype A · Mission Control</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../shared/content.js" defer></script>
+<script src="../shared/assets/gallery/manifest.js" defer></script>
+<script src="../shared/vendor/gsap.min.js" defer></script>
+<script src="../shared/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../shared/vendor/lenis.min.js" defer></script>
+<script src="js/core.js" defer></script>
+<script type="module" src="js/gallery.js"></script>
+</body>
+</html>

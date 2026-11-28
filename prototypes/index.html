@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COSMOS Prototypes</title>
+<link rel="icon" href="shared/assets/cosmos-logo-256.png">
+<style>
+  :root { --bg:#0b0a22; --ink:#F6EBD9; --muted:#c9c2d6; --mars:#E58A63; --line:rgba(246,235,217,.14); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:56px 16px 80px; }
+  header { display:flex; gap:16px; align-items:center; margin-bottom:40px; }
+  header img { width:64px; height:auto; }
+  h1 { font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0; letter-spacing:.01em; }
+  p.lead { color:var(--muted); max-width:62ch; margin:.25rem 0 0; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); }
+  .card { border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:10px; background:rgba(255,255,255,.02); }
+  .tag { font:600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.12em; color:var(--mars); text-transform:uppercase; }
+  .card h2 { margin:0; font-size:1.35rem; }
+  .card p { margin:0; color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px; }
+  .links a { color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:8px 12px; border-radius:999px; font-size:.9rem; }
+  .links a:hover, .links a:focus-visible { border-color:var(--mars); color:var(--mars); outline:none; }
+  footer { margin-top:40px; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--mars); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="shared/assets/cosmos-logo-256.png" alt="Team COSMOS logo">
+    <div>
+      <h1>Team COSMOS: two directions</h1>
+      <p class="lead">Phase 2 prototypes. Each has a working Home page, an ISDC'27 / drone page and a Gallery with real motion. Pick one, or mix them.</p>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <span class="tag">Variant A</span>
+      <h2>Mission Control</h2>
+      <p>Dark and cinematic, with HUD telemetry, a WebGL Mars hero, a 3D drone that explodes on scroll and an infinite "survey field" gallery.</p>
+      <div class="links"><a href="a-mission-control/index.html">Home</a><a href="a-mission-control/drone.html">ISDC'27 drone</a><a href="a-mission-control/gallery.html">Gallery</a></div>
+    </section>
+    <section class="card">
+      <span class="tag">Variant C</span>
+      <h2>Orbital Minimal</h2>
+      <p>Light and precise, with orbits that draw themselves around the logo and an "orbital carousel" gallery. Its drone page uses A's 3D exploded view, restyled in C's hairline look.</p>
+      <div class="links"><a href="c-orbital/index.html">Home</a><a href="c-orbital/drone.html">ISDC'27 drone</a><a href="c-orbital/gallery.html">Gallery</a></div>
+    </section>
+  </div>
+  <footer>Research brief: <code>docs/research.md</code> · Each variant's tokens, motion list and performance notes are in its <code>TOKENS.md</code>.</footer>
+</main>
+</body>
+</html>
