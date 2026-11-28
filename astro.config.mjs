@@ -9,8 +9,10 @@ import { loadEnv } from 'vite';
 
 // .env files locally; on Vercel the variables come from process.env (Project → Settings → Environment Variables).
 const env = { ...loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), ''), ...process.env };
-const projectId = env.PUBLIC_SANITY_PROJECT_ID;
-const dataset = env.PUBLIC_SANITY_DATASET || 'production';
+// Accept the names Sanity's Vercel integration creates (NEXT_PUBLIC_*, SANITY_STUDIO_*, SANITY_API_*) as well as ours.
+const pick = (...keys) => keys.map((k) => env[k]).find((v) => v && String(v).trim());
+const projectId = pick('PUBLIC_SANITY_PROJECT_ID', 'SANITY_STUDIO_PROJECT_ID', 'NEXT_PUBLIC_SANITY_PROJECT_ID', 'SANITY_API_PROJECT_ID');
+const dataset = pick('PUBLIC_SANITY_DATASET', 'SANITY_STUDIO_DATASET', 'NEXT_PUBLIC_SANITY_DATASET', 'SANITY_API_DATASET') || 'production';
 const site = env.PUBLIC_SITE_URL || 'https://cosmosnmit.vercel.app';
 
 export default defineConfig({
@@ -28,6 +30,11 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Expose the resolved (non-secret) project ID and dataset under one name to all site, Studio and API code.
+    define: {
+      'import.meta.env.PUBLIC_SANITY_PROJECT_ID': JSON.stringify(projectId ?? ''),
+      'import.meta.env.PUBLIC_SANITY_DATASET': JSON.stringify(dataset),
+    },
     // Dev only: pre-bundle the Studio's dependencies at startup. Otherwise Vite discovers them while
     // /admin loads, re-optimizes and invalidates chunks the open page is still requesting
     // ("Failed to fetch dynamically imported module").

@@ -6,6 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+/* iOS Safari resizes the viewport as its toolbar shows/hides; don't re-lay out pinned scenes for that. */
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const root = document.documentElement;
 const q = location.search;

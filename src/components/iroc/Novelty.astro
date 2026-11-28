@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 id="nov-title" class="h2">Four ideas we bring</h2>
       <p class="lede">A hybrid architecture instead of brute-force hardware: sensor fusion and efficient design to balance mass, edge compute and endurance.</p>
     </div>
-    <ol class="nov-grid">
+    <ol class="nov-grid" aria-label="Four ideas, swipe sideways on phones" tabindex="0">
       {ascend.novelties.map((n, i) => (
         <li class={`nov nov--${n.key}`} data-reveal>
           <div class="nov-ill" aria-hidden="true">
@@ -59,5 +59,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </li>
       ))}
     </ol>
+    <p class="nov-hint" aria-hidden="true">Swipe for all four ideas →</p>
   </div>
 </section>
