@@ -16,8 +16,8 @@
   --grad-nebula: linear-gradient(135deg, #23215A 0%, #353276 45%, #6F2A12 100%);
 
   /* type */
-  --f-display: "Sora", system-ui, sans-serif;
-  --f-body: "Inter", system-ui, sans-serif;
+  --f-display: "Sora Variable", "Sora", system-ui, sans-serif;
+  --f-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --f-mono: "DM Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --fs-xs: clamp(.72rem, .70rem + .10vw, .78rem);
   --fs-sm: clamp(.875rem, .85rem + .10vw, .94rem);
@@ -180,7 +180,7 @@ button { font: inherit; color: inherit; }
 .ftr__col h2 { font: 400 var(--fs-xs) var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin-bottom: var(--s-3); }
 .ftr__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .ftr__base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--line); font: 400 var(--fs-xs) var(--f-mono); color: var(--ink-2); letter-spacing: .04em; }
-302:@media (max-width: 899px) { .ftr__brand { grid-column: 1 / -1; } .ftr__col, .ftr__col:first-of-type { grid-column: span 6; } }
+@media (max-width: 899px) { .ftr__brand { grid-column: 1 / -1; } .ftr__col, .ftr__col:first-of-type { grid-column: span 6; } }
 
 /* ---------- 9. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

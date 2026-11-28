@@ -76,7 +76,6 @@ export const drone = {
     { id: 12, name: 'Project complete', s: 21, e: 21, state: 'milestone' },
   ],
   stats: [
-    { value: 17, label: 'Members' },
     { value: 1.8, suffix: ' kg', label: 'All-up weight', decimals: 1 },
     { value: 21, label: 'Week build plan' },
     { value: 550, suffix: '+', label: 'Event participants in 2026' },

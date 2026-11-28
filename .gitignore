@@ -8,6 +8,7 @@
 !/prototypes/
 !/docs/
 !/assets/
+!/.github/
 
 node_modules/
 dist/

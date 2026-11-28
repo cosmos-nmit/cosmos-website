@@ -1,0 +1,78 @@
+---
+/* Events timeline: past events (big metric, summary, album link) and upcoming events on one hairline,
+   with a "Now" marker between them. */
+import type { EventItem } from '@/lib/types';
+interface Props { events: EventItem[] }
+const { events } = Astro.props;
+const byDate = (a: EventItem, b: EventItem) => a.isoDate.localeCompare(b.isoDate);
+const past = events.filter((e) => !e.upcoming).sort(byDate);
+const upcoming = events.filter((e) => e.upcoming).sort(byDate);
+const metric = (m?: string) => {
+  const r = m?.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  return r ? { n: r[1], suf: r[2] } : null;
+};
+---
+<ol class="tl" role="list">
+  {past.map((e) => {
+    const m = metric(e.metric);
+    return (
+      <li class="tl__item" data-reveal>
+        <span class="tl__node" aria-hidden="true"></span>
+        <article class="tl__card" aria-labelledby={`ev-${e.slug}`}>
+          <p class="tl__date"><time datetime={e.isoDate}>{e.date}</time></p>
+          <div class="tl__main">
+            <h3 id={`ev-${e.slug}`} class="tl__name">{e.name}</h3>
+            {e.summary && <p class="tl__sum">{e.summary}</p>}
+            {e.albumSlug && <a class="tlink tl__link" href={`/gallery?album=${e.albumSlug}`}>View the album<span class="sr-only">: {e.name}</span> →</a>}
+          </div>
+          {e.metric && (
+            <p class="tl__metric">
+              <b data-count={m ? m.n : undefined} data-suf={m ? m.suf : undefined}>{e.metric}</b>
+              {e.metricLabel && <span>{e.metricLabel}</span>}
+            </p>
+          )}
+        </article>
+      </li>
+    );
+  })}
+  {upcoming.length > 0 && (
+    <li class="tl__now" aria-hidden="true"><span>Now</span></li>
+  )}
+  {upcoming.map((e) => (
+    <li class="tl__item tl__item--up" data-reveal>
+      <span class="tl__node" aria-hidden="true"></span>
+      <article class="tl__card" aria-labelledby={`ev-${e.slug}`}>
+        <p class="tl__date"><time datetime={e.isoDate}>{e.date}</time></p>
+        <div class="tl__main">
+          <p class="pill tl__pill"><span class="dot" aria-hidden="true"></span>Upcoming</p>
+          <h3 id={`ev-${e.slug}`} class="tl__name">{e.name}</h3>
+          {e.summary && <p class="tl__sum">{e.summary}</p>}
+        </div>
+      </article>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
+  .tl__item { position: relative; padding: 0 0 var(--s-7) 40px; }
+  .tl__node { position: absolute; left: 2px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
+  .tl__item--up .tl__node { background: var(--bg); border: 1px dashed var(--ink); }
+  .tl__card { display: grid; grid-template-columns: 160px minmax(0, 1fr) 220px; gap: var(--s-3) var(--col-gap); align-items: start; padding-bottom: var(--s-6); border-bottom: 1px solid var(--line); }
+  .tl__date { margin: 0; padding-top: 4px; font: 400 var(--fs-sm) var(--f-mono); color: var(--ink-2); letter-spacing: .04em; }
+  .tl__name { font-size: var(--fs-xl); font-weight: 300; margin-bottom: var(--s-3); }
+  .tl__sum { color: var(--ink-2); max-width: 56ch; }
+  .tl__link { font: 400 var(--fs-sm) var(--f-mono); }
+  .tl__metric { margin: 0; display: grid; gap: 4px; justify-items: end; text-align: right; }
+  .tl__metric b { font: 300 var(--fs-num)/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .tl__metric span { font: 400 var(--fs-xs) var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+  .tl__pill { margin: 0 0 var(--s-3); }
+  .tl__now { position: relative; padding: 0 0 var(--s-7) 40px; }
+  .tl__now::before { content: ""; position: absolute; left: 0; top: 50%; width: 15px; height: 1px; background: var(--signal); }
+  .tl__now span { font: 500 var(--fs-xs) var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--signal-text); }
+  @media (max-width: 899px) {
+    .tl__card { grid-template-columns: 1fr; }
+    .tl__metric { justify-items: start; text-align: left; grid-row: 2; }
+  }
+</style>

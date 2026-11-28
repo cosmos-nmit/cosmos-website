@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import CtaBand from '@/components/common/CtaBand.astro';
+import OrgChart from '@/components/team/OrgChart.astro';
+import MemberCard from '@/components/team/MemberCard.astro';
+import { getTeam, getSettings } from '@/lib/content';
+import { slugify } from '@/lib/portableText';
+import '@/styles/pages.css';
+
+const [team, s] = await Promise.all([getTeam(), getSettings()]);
+const students = new Set([team.captain, team.vice, ...team.groups.flatMap((g) => g.members)].map((m) => m.name));
+---
+<BaseLayout title="Team" description={`The people behind Team COSMOS: ${s.memberCount}+ student members in ${team.groups.length} subsystems, led by ${students.size} leads and a faculty advisor.`}>
+  <PageHero label="Team · Crew manifest" title="The crew" lede={`${s.memberCount}+ students across ${team.groups.length} subsystems, led by ${students.size} leads and guided by our faculty advisor. Every part of the drone, the ground station and the outreach has an owner.`} />
+
+  <section class="section section--alt" aria-labelledby="org-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Structure</p>
+        <h2 id="org-title" class="h2">How the team is organised</h2>
+      </div>
+      <OrgChart team={team} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lead-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Command</p>
+      <div class="split__body">
+        <h2 id="lead-title" class="h2">Leadership</h2>
+        <ul class="cards" role="list">
+          <MemberCard member={team.advisor} size={88} lead kicker="Faculty Advisor" />
+          <MemberCard member={team.captain} size={88} lead kicker="Captain" />
+          <MemberCard member={team.vice} size={88} lead kicker="Vice Captain" />
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="groups-title">
+    <div class="wrap">
+      <h2 id="groups-title" class="sr-only">Subsystem groups</h2>
+      {team.groups.map((g, i) => (
+        <section class="grid12 split group" id={`group-${slugify(g.name)}`} aria-labelledby={`gh-${i}`}>
+          <p class="label split__label">{String(i + 1).padStart(2, '0')} · Subsystem</p>
+          <div class="split__body" data-reveal>
+            <h3 id={`gh-${i}`} class="h3">{g.name}</h3>
+            <ul class="cards" role="list">
+              {g.members.map((m) => <MemberCard member={m} />)}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Want to build with us?" text="Recruitment runs through interviews, a technical quiz and a discussion. Tell us what you'd like to work on." primary={{ href: '/join', label: 'Join COSMOS' }} secondary={{ href: '/about', label: 'About the society' }} />
+</BaseLayout>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); column-gap: var(--col-gap); border-top: 1px solid var(--line); }
+  .split__body > .h2 { margin-bottom: var(--s-6); }
+  .group { padding-block: var(--s-7); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .group .h3 { margin-bottom: var(--s-5); }
+</style>

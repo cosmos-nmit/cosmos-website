@@ -1,0 +1,40 @@
+/* Shared styles for the secondary pages: About, Team, Events, Sponsors, Join, Research and 404.
+   Component-specific styles live in each component's <style>. */
+
+/* two-column text block: label on the left, content on the right */
+.split { row-gap: var(--s-5); }
+.split__label { grid-column: 1 / 4; align-self: start; padding-top: .5em; }
+.split__body { grid-column: 4 / 11; }
+.split__body > .h2 { margin-bottom: var(--s-5); max-width: 20ch; }
+.split__body p { color: var(--ink-2); max-width: 62ch; }
+.split__body p.big { font: 300 var(--fs-xl)/1.35 var(--f-display); color: var(--ink); letter-spacing: -.01em; max-width: 30ch; }
+@media (max-width: 899px) { .split__label, .split__body { grid-column: 1 / -1; } }
+
+/* stat band */
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-top: 1px solid var(--line); }
+.stats li { padding: var(--s-5) var(--s-4) var(--s-5) 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.stats b { font: 300 var(--fs-num)/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stats span { font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.stats small { font-size: var(--fs-sm); color: var(--ink-2); }
+
+/* numbered feature list (what members learn, recruitment steps) */
+.flist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 var(--col-gap); counter-reset: f; }
+.flist li { counter-increment: f; padding: var(--s-5) 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-2); align-content: start; }
+.flist li::before { content: counter(f, decimal-leading-zero); font: 400 var(--fs-xs) var(--f-mono); color: var(--signal-text); letter-spacing: .06em; }
+.flist h3 { font-size: var(--fs-lg); font-weight: 400; }
+.flist p { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+
+/* link rows */
+.links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.links a { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 400 var(--fs-lg) var(--f-display); transition: padding var(--dur-ui) var(--ease-out), color var(--dur-micro); }
+.links a span { font: 400 var(--fs-xs) var(--f-mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
+.links a:hover { padding-left: var(--s-3); }
+.links a:hover span { color: var(--signal-text); }
+
+/* person card used for the faculty advisor on About */
+.person { display: flex; gap: var(--s-5); align-items: center; padding: var(--s-5) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.person h3 { font-size: var(--fs-xl); font-weight: 300; }
+.person p { margin: 4px 0 0; color: var(--ink-2); font-size: var(--fs-sm); }
+
+.note { font: 400 var(--fs-xs) var(--f-mono); color: var(--ink-2); letter-spacing: .04em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }

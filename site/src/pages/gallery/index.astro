@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryExperience from '@/components/gallery/GalleryExperience.astro';
+import { getAlbums, getGalleryItems, imgUrl } from '@/lib/content';
+const [albums, items] = await Promise.all([getAlbums(), getGalleryItems()]);
+const cover = albums.find((a) => a.cover)?.cover;
+---
+<BaseLayout
+  title="Gallery"
+  description="Photos from Team COSMOS: the ISDC'27 build log, FPV racing, SpaceVerse, the Deep Tech Innovation Summit and life in the lab."
+  image={cover ? imgUrl(cover, 1200) : undefined}
+>
+  <GalleryExperience
+    items={items}
+    albums={albums}
+    title="Field archive"
+    lede="Build logs, race days and summits from the COSMOS crew. Drag the survey field to explore, or switch to the grid view for a contact sheet."
+  />
+</BaseLayout>

@@ -1,6 +1,12 @@
 ---
 /* Every public page uses this layout: SEO/OG/Twitter meta, Organization JSON-LD,
    theme set before first paint, fonts, header/footer and the shared motion runtime. */
+/* Self-hosted fonts (no render-blocking third-party request). */
+import '@fontsource-variable/sora/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/dm-mono/latin-300.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -69,9 +75,6 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <link rel="alternate" type="application/rss+xml" title="Team COSMOS · Mission Log" href="/rss.xml">
   <link rel="sitemap" href="/sitemap-index.xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <slot name="head" />
 </head>

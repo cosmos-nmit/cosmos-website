@@ -12,15 +12,20 @@ export const IMG = `{
 }`;
 
 export const SETTINGS = `*[_type == "siteSettings"][0]{
-  title, tagline, description, email, instagram, linkedin, research, hashtags,
+  title, tagline, description, email, instagram, linkedin, research, hashtags, memberCount, nav[]{ label, href },
   "brochureUrl": brochure.asset->url,
   "ogImage": ogImage${IMG}
+}`;
+
+export const HOME = `*[_type == "homePage"][0]{
+  announcement, heroEyebrow, heroLede, primaryCta, secondaryCta, showNextMission, statementNote,
+  stats[]{ value, suffix, label, decimals }, sections
 }`;
 
 const COMPETITION_FIELDS = `
   "slug": slug.current, name, shortName, organiser, url, "patch": patch${IMG},
   startDate, endDate, countdownTo, venue, status, statusNote, vehicle, summary, results,
-  "albumSlug": album->slug.current, isNextMission`;
+  "albumSlug": album->slug.current, isNextMission, page`;
 
 export const COMPETITIONS = `*[_type == "competition"] | order(startDate desc){ ${COMPETITION_FIELDS} }`;
 export const COMPETITION = `*[_type == "competition" && slug.current == $slug][0]{ ${COMPETITION_FIELDS}, body[]{..., _type == "image" => ${IMG}} }`;
@@ -42,8 +47,8 @@ export const ALBUMS = `*[_type == "album"] | order(date desc){ "slug": slug.curr
 export const GALLERY_ITEMS = `*[_type == "album"] | order(date desc){
   "album": slug.current,
   "items": items[]{
-    "id": _key, "type": coalesce(type, "photo"), "videoUrl": video.asset->url,
-    ...(image${IMG})
+    _type == "image" => { "id": _key, "type": "photo", ...(@${IMG}) },
+    _type == "galleryVideo" => { "id": _key, "type": "video", "videoUrl": coalesce(file.asset->url, url), ...(poster${IMG}) }
   }
 }`;
 

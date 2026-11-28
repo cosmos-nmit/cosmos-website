@@ -1,0 +1,39 @@
+---
+/* 07 · Twin-sortie timeline: the full mission simulation (M-01) as a Gantt strip in minutes,
+   reusing the ISDC telemetry Gantt styles. */
+import { ascend } from '@/content/seed/iroc';
+const { limit, rows } = ascend.sortie;
+const pad = (n: number) => String(n).padStart(2, '0');
+const stateLabel: Record<string, string> = { active: 'flight', crit: 'docked and charging', milestone: 'milestone' };
+---
+<section class="section" id="sorties" aria-labelledby="sortie-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">07 · Twin-sortie plan</p>
+      <h2 id="sortie-title" class="h2">Two flights, one battery</h2>
+      <p class="lede">A 12-minute search, a 20-minute actively cooled 3C charge on the dock, then a 9-minute re-verification sortie and the log download, all inside the {limit}-minute window. Success means both flights without hitting the 3.5 V-per-cell cutoff and battery and ESC temperatures under 70 °C.</p>
+    </div>
+    <div class="gantt-wrap" data-reveal>
+      <div class="gantt-legend" aria-hidden="true">
+        <span class="lg lg-active">Flight</span><span class="lg lg-crit">Dock &amp; 3C charge</span><span class="lg lg-ms">Log download</span>
+      </div>
+      <div class="gantt-scroll" tabindex="0" role="region" aria-label={`${limit}-minute twin-sortie timeline; scrolls sideways on small screens`}>
+        <div class="gantt gantt--min" style={`--weeks: ${limit}; --now: ${limit}`}>
+          <div class="g-weeks" aria-hidden="true">
+            <span></span>
+            {Array.from({ length: limit }, (_, m) => <span class={m % 5 === 0 ? 'tk' : undefined}>{m % 5 === 0 ? `${pad(m)}′` : ''}</span>)}
+          </div>
+          <ol class="g-rows">
+            {rows.map((r, i) => (
+              <li class="g-row">
+                <span class="g-name"><i aria-hidden="true">{pad(i + 1)}</i>{r.name}</span>
+                <span class={`g-bar ${r.state}`} style={`grid-column:${r.s + 2} / ${Math.max(r.e, r.s + 1) + 2};--i:${i}`}><span class="sr-only">: {r.note}, {stateLabel[r.state]}</span></span>
+              </li>
+            ))}
+          </ol>
+          <div class="g-now g-limit" aria-hidden="true"><span>{limit}′ window</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

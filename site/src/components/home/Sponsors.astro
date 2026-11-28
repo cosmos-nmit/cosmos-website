@@ -1,0 +1,32 @@
+---
+/* 05 · Partners: logo when uploaded, otherwise a text wordmark; plus the "Your logo here?" tile. */
+import type { Sponsor } from '@/lib/types';
+import { imgUrl } from '@/lib/content';
+
+interface Props { sponsors: Sponsor[] }
+const { sponsors } = Astro.props;
+---
+<section class="section" id="sponsors" aria-labelledby="sp-h">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">05 · Partners</p>
+      <h2 id="sp-h" class="h2">Tools that make the build possible</h2>
+    </div>
+    <ul class="sponsors" data-reveal>
+      {sponsors.map((s, i) => {
+        const Tag = s.url ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="sponsor" href={s.url} rel={s.url ? 'noopener' : undefined}>
+              {s.logo
+                ? <img class="logo" src={imgUrl(s.logo, 400)} alt={s.name} width={s.logo.w} height={s.logo.h} loading="lazy" decoding="async" />
+                : <span class={`wm wm--${i % 3}`}>{s.name}</span>}
+              <span class="t">{s.tier}</span>
+            </Tag>
+          </li>
+        );
+      })}
+      <li><a class="sponsor sponsor--you" href="/sponsors"><span class="wm">Your logo here?</span><span class="t">Sponsor the mission →</span></a></li>
+    </ul>
+  </div>
+</section>

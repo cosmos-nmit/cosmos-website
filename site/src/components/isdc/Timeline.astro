@@ -1,0 +1,48 @@
+---
+/* 05 · 21-week build plan as a telemetry Gantt. drone.currentWeek drives the NOW marker. */
+import { drone } from '@/content/seed/drone';
+const pad = (n: number) => String(n).padStart(2, '0');
+const weeks = Math.max(...drone.timeline.map((t) => t.e));
+const now = drone.currentWeek;
+const nowLabel = now < weeks ? `${now}–${now + 1}` : `${now}`;
+const doneIds = drone.timeline.filter((t) => t.state === 'done').map((t) => t.id);
+const active = drone.timeline.filter((t) => t.state === 'active').map((t) => t.name);
+const stateLabel: Record<string, string> = { done: 'done', active: 'in progress', crit: 'critical path', float: 'has float', milestone: 'milestone' };
+const lede = [
+  doneIds.length ? `Activities ${doneIds[0]}–${doneIds[doneIds.length - 1]} are complete.` : '',
+  active.length ? `Under way now: ${active.join(', ').toLowerCase()}.` : '',
+  `We are in week ${nowLabel} of ${weeks}.`,
+].filter(Boolean).join(' ');
+---
+<section class="section section--alt" id="timeline" aria-labelledby="tl-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">05 · {weeks}-week build plan</p>
+      <h2 id="tl-title" class="h2">Mission clock</h2>
+      <p class="lede">{lede}</p>
+    </div>
+    <div class="gantt-wrap" data-reveal>
+      <div class="gantt-legend" aria-hidden="true">
+        <span class="lg lg-done">Done</span><span class="lg lg-active">Active</span><span class="lg lg-crit">Critical</span><span class="lg lg-float">Float</span><span class="lg lg-ms">Milestone</span>
+      </div>
+      <div class="gantt-scroll" tabindex="0" role="region" aria-label={`${weeks}-week timeline chart; scrolls sideways on small screens`}>
+        <div class="gantt" style={`--now: ${now}; --weeks: ${weeks}`}>
+          <div class="g-weeks" aria-hidden="true">
+            <span></span>
+            {Array.from({ length: weeks }, (_, k) => k + 1).map((w) => <span class={w === now || w === now + 1 ? 'cur' : undefined}>W{pad(w)}</span>)}
+          </div>
+          <ol class="g-rows">
+            {drone.timeline.map((t, i) => (
+              <li class="g-row">
+                <span class="g-name"><i aria-hidden="true">{pad(t.id)}</i>{t.name}</span>
+                <span class={`g-bar ${t.state}`} style={`grid-column:${t.s + 1} / ${t.e + 2};--i:${i}`}><span class="sr-only">: {t.s === t.e ? `week ${t.s}` : `weeks ${t.s} to ${t.e}`}, {stateLabel[t.state]}</span></span>
+              </li>
+            ))}
+          </ol>
+          <div class="g-fill" aria-hidden="true"></div>
+          <div class="g-now" aria-hidden="true"><span>Now · wk {nowLabel}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

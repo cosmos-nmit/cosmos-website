@@ -1,0 +1,34 @@
+---
+/* "COSMOS in the press": external coverage from getPress(), with a quiet empty state. */
+import type { PressMention } from '@/lib/types';
+import { stampDate } from './util';
+
+interface Props { press: PressMention[]; email: string }
+const { press, email } = Astro.props;
+const sorted = [...press].sort((a, b) => +new Date(b.date) - +new Date(a.date));
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Press enquiry: Team COSMOS')}`;
+---
+{sorted.length > 0 ? (
+  <ol class="ml-press">
+    {sorted.map((m) => (
+      <li class="ml-press__row">
+        <time class="mono" datetime={m.date}>{stampDate(m.date)}</time>
+        <span class="ml-press__outlet mono">{m.outlet}</span>
+        <a class="ml-press__title" href={m.url} rel="noopener" target="_blank">{m.title}<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>
+      </li>
+    ))}
+  </ol>
+) : (
+  <div class="ml-press-empty">
+    <svg class="ml-press-empty__ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" />
+      <circle cx="32" cy="32" r="18" stroke-dasharray="2 4" />
+      <circle cx="32" cy="32" r="3" class="sig" />
+    </svg>
+    <div>
+      <p class="ml-press-empty__t">No press coverage logged yet.</p>
+      <p class="ml-press-empty__d">Writing about student space robotics, ISDC'27 or the build? We are happy to share photos, specs and interviews.</p>
+      <a class="tlink mono" href={mailto}>Journalists: {email}</a>
+    </div>
+  </div>
+)}

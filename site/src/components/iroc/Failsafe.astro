@@ -1,0 +1,45 @@
+---
+/* 08 · Failsafe matrix (proposal §7) and 09 · Components (§3, without prices). */
+import { ascend } from '@/content/seed/iroc';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section section--alt" id="failsafe" aria-labelledby="fs-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">08 · Emergency response</p>
+      <h2 id="fs-title" class="h2">Built to fail safely</h2>
+      <p class="lede">The rules say autonomous, with no human intervention, so the failsafes are hierarchical and automatic. A remote kill switch on the RC transmitter stays available as the last resort.</p>
+    </div>
+    <div class="comms" data-reveal>
+      <table class="comms-table fs-table">
+        <caption class="sr-only">Emergency response matrix: each emergency, how it is detected and how ASCEND responds</caption>
+        <thead><tr><th scope="col">Emergency</th><th scope="col">Criticality</th><th scope="col">Detection</th><th scope="col">Automatic response</th></tr></thead>
+        <tbody>
+          {ascend.failsafes.map((f) => (
+            <tr><th scope="row">{f.e}</th><td class="band" data-label="Level">{f.level}</td><td data-label="Detect">{f.detect}</td><td data-label="Response">{f.response}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="components" aria-labelledby="cmp-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">09 · Components</p>
+      <h2 id="cmp-title" class="h2">Flight hardware</h2>
+      <p class="lede">Off-the-shelf avionics for reliability; the dock, landing contacts and sensor mounts are made in-house, and the frame and Jetson cooling are modified.</p>
+    </div>
+    <ul class="hw-grid">
+      {ascend.components.map((c, i) => (
+        <li class="hw" data-reveal>
+          <span class="cmp-id" aria-hidden="true">C-{pad(i + 1)}</span>
+          <h3>{c.name}</h3>
+          <p class="hw-role">{c.role}</p>
+          <p class="hw-spec">{c.spec}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

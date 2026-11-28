@@ -1,0 +1,23 @@
+---
+/* 01 · Who we are: the mission statement. */
+interface Props { members: number; groups: string[]; note: string; research: string }
+const { members, groups, note, research } = Astro.props;
+const list = groups.length > 1 ? `${groups.slice(0, -1).join(', ')} and ${groups[groups.length - 1]}` : groups.join('');
+---
+<section class="section section--alt" id="about" aria-labelledby="about-h">
+  <div class="wrap grid12">
+    <div class="statement__k" data-reveal>
+      <p class="label">01 · Who we are</p>
+      <h2 id="about-h" class="sr-only">Who we are</h2>
+    </div>
+    <div class="statement__t" data-reveal>
+      <p>{members}+ members across {list.toLowerCase().replace(/\buav\b/g, 'UAV')}, working as one crew.</p>
+      {note && <p><em>{note}</em></p>}
+    </div>
+    <div class="statement__foot" data-reveal>
+      <span>Nitte Meenakshi Institute of Technology · Bengaluru</span>
+      <a class="tlink" href="/about">About the society →</a>
+      <a class="tlink" href={research} rel="noopener">Read our IEEE paper ↗</a>
+    </div>
+  </div>
+</section>

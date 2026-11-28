@@ -1,0 +1,28 @@
+---
+/* Shared page hero for the secondary pages: a mono label, one h1 and a lede.
+   Text is plain HTML so it paints at once; the optional "meta" slot sits in the right column. */
+interface Props { label: string; title: string; lede?: string; id?: string }
+const { label, title, lede, id = 'page-title' } = Astro.props;
+const hasMeta = Astro.slots.has('meta');
+---
+<section class="phero" aria-labelledby={id}>
+  <div class="wrap grid12">
+    <p class="label phero__label">{label}</p>
+    <h1 id={id} class="phero__h1">{title}</h1>
+    {lede && <p class="lede phero__lede">{lede}</p>}
+    {hasMeta && <div class="phero__meta"><slot name="meta" /></div>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phero { padding-block: clamp(40px, 5vw, 88px) var(--s-7); }
+  .phero__label { grid-column: 1 / -1; }
+  .phero__h1 { grid-column: 1 / 10; font-size: var(--fs-3xl); font-weight: 300; letter-spacing: -.035em; margin: var(--s-4) 0 var(--s-5); text-wrap: balance; }
+  .phero__lede { grid-column: 1 / 8; margin: 0; }
+  .phero__meta { grid-column: 9 / -1; align-self: end; }
+  @media (max-width: 899px) {
+    .phero__h1, .phero__lede, .phero__meta { grid-column: 1 / -1; }
+    .phero__meta { margin-top: var(--s-5); }
+  }
+</style>

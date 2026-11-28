@@ -1,0 +1,33 @@
+---
+/* Member card: photo or initials placeholder, name, role and an optional LinkedIn link. */
+import type { Member } from '@/lib/types';
+import Avatar from '@/components/common/Avatar.astro';
+interface Props { member: Member; size?: number; lead?: boolean; kicker?: string }
+const { member, size = 64, lead = false, kicker } = Astro.props;
+---
+<li class:list={['mc', { 'mc--lead': lead }]}>
+  <Avatar name={member.name} photo={member.photo} size={size} />
+  <div class="mc__txt">
+    {kicker && <p class="mc__k">{kicker}</p>}
+    <h4 class="mc__name">{member.name}</h4>
+    <p class="mc__role">{member.role}</p>
+    {member.linkedin && (
+      <a class="mc__in" href={member.linkedin} rel="noopener" aria-label={`${member.name} on LinkedIn`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>
+        LinkedIn
+      </a>
+    )}
+  </div>
+</li>
+
+<style>
+  .mc { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .mc__txt { min-width: 0; }
+  .mc__k { margin: 0 0 2px; font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--signal-text); }
+  .mc__name { font: 400 var(--fs-lg)/1.25 var(--f-display); letter-spacing: -.01em; }
+  .mc--lead .mc__name { font-size: var(--fs-xl); font-weight: 300; }
+  .mc__role { margin: 2px 0 0; font: 400 var(--fs-xs)/1.5 var(--f-mono); letter-spacing: .04em; color: var(--ink-2); }
+  .mc__in { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 24px; font: 400 var(--fs-xs) var(--f-mono); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .25em; }
+  .mc__in:hover { text-decoration-color: var(--signal); }
+  .mc__in svg { width: 14px; height: 14px; }
+</style>

@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryExperience from '@/components/gallery/GalleryExperience.astro';
+import { getAlbums, getGalleryItems, imgUrl } from '@/lib/content';
+import type { Album, GalleryItem } from '@/lib/types';
+
+export const getStaticPaths = (async () => {
+  const [albums, items] = await Promise.all([getAlbums(), getGalleryItems()]);
+  return albums
+    .filter((a) => items.some((i) => i.album === a.slug))
+    .map((album) => ({ params: { album: album.slug }, props: { album, albums, items } }));
+}) satisfies GetStaticPaths;
+
+interface Props { album: Album; albums: Album[]; items: GalleryItem[] }
+const { album, albums, items } = Astro.props;
+const first = items.find((i) => i.album === album.slug);
+const og = album.cover ?? first;
+const n = items.filter((i) => i.album === album.slug).length;
+const desc = album.description ?? `${n} photos from ${album.title}, in the Team COSMOS gallery.`;
+---
+<BaseLayout title={`${album.title} · Gallery`} description={desc} image={og ? imgUrl(og, 1200) : undefined}>
+  <GalleryExperience
+    items={items}
+    albums={albums}
+    album={album.slug}
+    label={`Gallery · Album${album.date ? ` · ${album.date}` : ''}`}
+    title={album.title}
+    lede={album.description ?? 'Drag the survey field to explore this album, or switch to the grid view. Every other album is one chip away.'}
+  />
+</BaseLayout>

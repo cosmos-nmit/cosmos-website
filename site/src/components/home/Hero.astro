@@ -1,0 +1,83 @@
+---
+/* Home hero: the brand leads; the next mission is a quiet secondary card plus a marker on an orbit. */
+import type { Competition } from '@/lib/types';
+import { fmtRange, fmtLong } from '@/scripts/isdc/dates';
+
+import type { HomePage } from '@/lib/types';
+interface Props { tagline: string; mission?: Competition; home: HomePage }
+const { tagline, mission, home } = Astro.props;
+const showCard = home.showNextMission && !!mission && mission.status !== 'completed';
+const dates = mission ? fmtRange(mission.startDate, mission.endDate) : '';
+const markerLabel = showCard ? mission!.shortName : '';
+
+/* Tick ring (72 ticks, majors every 30°): rendered here so the hero needs no JS to draw it. */
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const a = (i * 5 * Math.PI) / 180, r1 = 285, r2 = i % 6 === 0 ? 274 : 280;
+  return { x1: (Math.sin(a) * r1).toFixed(1), y1: (-Math.cos(a) * r1).toFixed(1), x2: (Math.sin(a) * r2).toFixed(1), y2: (-Math.cos(a) * r2).toFixed(1) };
+});
+---
+<!-- Hide the self-drawing orbits before first paint (motion users only), so they never flash in and out. -->
+<script is:inline>(function(){var q=location.search;if(!(window.matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&](rm=1|motion=reduce)/.test(q)))document.documentElement.classList.add('orb-pre');})();</script>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap grid12 hero__grid">
+    <div class="hero__copy">
+      <p class="label">{home.heroEyebrow}</p>
+      <h1 id="hero-h">{tagline}</h1>
+      <p class="lede hero__lede">{home.heroLede}</p>
+      <div class="hero__ctas">
+        <a class="btn" href={home.primaryCta.href}>{home.primaryCta.label} <i class="dot" aria-hidden="true"></i></a>
+        <a class="btn btn--ghost" href={home.secondaryCta.href}>{home.secondaryCta.label}</a>
+      </div>
+      {showCard && mission && (
+        <aside class="nm" aria-labelledby="nm-h" data-reveal>
+          <div class="nm__top">
+            <h2 id="nm-h" class="nm__k"><i class="dot" aria-hidden="true"></i>Next mission · {mission.shortName}</h2>
+            {mission.statusNote && <span class="pill">{mission.statusNote}</span>}
+          </div>
+          {mission.countdownTo && (
+            <div class="countdown" role="group" aria-label={`Countdown to ${mission.shortName}`} data-countdown={mission.countdownTo}>
+              <div><b data-cd="d" aria-hidden="true">---</b><span>Days</span></div>
+              <div><b data-cd="h" aria-hidden="true">--</b><span>Hrs</span></div>
+              <div><b data-cd="m" aria-hidden="true">--</b><span>Min</span></div>
+              <div><b data-cd="s" aria-hidden="true">--</b><span>Sec</span></div>
+              <p class="sr-only">{mission.shortName} begins {fmtLong(mission.startDate)}{mission.venue ? ` at ${mission.venue}` : ''}.</p>
+            </div>
+          )}
+          <div class="nm__foot">
+            <span>{dates}{mission.venue && <> · {mission.venue}</>}</span>
+            <a class="tlink" href="/isdc-2027">View mission →</a>
+          </div>
+        </aside>
+      )}
+    </div>
+
+    <figure class="hero__fig">
+      <svg class="orbits" viewBox="-300 -300 600 600" role="img" aria-label={showCard ? `The COSMOS badge at the centre of concentric orbits, with the ${markerLabel} marker travelling along an orbit` : 'The COSMOS badge at the centre of concentric orbits'}>
+        <g class="p3"><g class="ticks">{ticks.map((t) => <line class="o-tick" x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />)}</g></g>
+        <g class="p1">
+          <line class="o-line o-faint o-draw" pathLength="1" x1="-300" y1="0" x2="300" y2="0" />
+          <line class="o-line o-faint o-draw" pathLength="1" x1="0" y1="-300" x2="0" y2="300" />
+          <circle class="o-line o-faint o-draw" pathLength="1" r="285" />
+          <circle class="o-line o-draw" pathLength="1" r="230" />
+          <circle class="o-line o-draw" pathLength="1" r="170" />
+          <circle class="o-line o-faint o-dash" r="112" />
+        </g>
+        <g class="p2">
+          <path class="o-line o-faint o-draw" pathLength="1" d="M -152.4 -88 A 176 60 30 1 1 152.4 88 A 176 60 30 1 1 -152.4 -88" />
+          <path id="orbit-path" class="o-line o-draw" pathLength="1" d="M -237.8 77.3 A 250 95 -18 1 1 237.8 -77.3 A 250 95 -18 1 1 -237.8 77.3" />
+        </g>
+        <g class="o-fade">
+          <text x="6" y="-289">000°</text><text x="289" y="-6" text-anchor="end">090°</text>
+          <text x="6" y="298">180°</text><text x="-289" y="-6">270°</text>
+          <text x="-226" y="-160">R 230</text><text x="120" y="150">R 170</text>
+        </g>
+        <image class="o-fade o-logo" href="/media/brand/cosmos-logo-256.png" x="-74" y="-71" width="148" height="142.2" />
+        <g class="o-marker o-fade" id="marker" transform="translate(-237.8 77.3)">
+          <circle class="halo" r="11" /><circle r="4.5" />
+          {markerLabel && <text x="14" y="4">{markerLabel}</text>}
+        </g>
+      </svg>
+      <figcaption class="orbit-label">{showCard ? `Orbit 03 · Next mission: ${markerLabel}` : 'Orbit 03 · NMIT Space Robotics Society'}</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+---
+/* 04 · "Brain and reflexes": the system architecture as a hairline block diagram that draws itself on scroll. */
+const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h });
+const B = {
+  cam: box(20, 44, 200, 80), lidar: box(20, 300, 200, 60), flow: box(20, 390, 200, 70),
+  jet: box(300, 30, 300, 170), px: box(300, 300, 300, 120), esc: box(680, 320, 180, 80),
+  batt: box(20, 480, 200, 60), pdb: box(300, 480, 160, 60),
+};
+const motors = [710, 770, 830, 890];
+---
+<section class="section section--alt" id="architecture" aria-labelledby="arch-title">
+  <div class="wrap grid12">
+    <div class="sec-head" data-reveal>
+      <p class="label">04 · System architecture</p>
+      <h2 id="arch-title" class="h2">Brain and reflexes</h2>
+      <p class="lede">A Jetson Orin Nano thinks; a Pixhawk 6C Mini keeps the aircraft upright. The UART link between them is the critical path, so it runs MAVLink at 921600 baud to get pose estimates across in under 10 ms. Motor power and electronics power are kept apart.</p>
+    </div>
+    <figure class="arch" data-reveal>
+      <div class="arch-scroll" tabindex="0" role="region" aria-label="Architecture diagram; scrolls sideways on small screens">
+        <svg class="arch-svg" viewBox="0 0 960 560" aria-labelledby="arch-svg-t" role="img">
+          <title id="arch-svg-t">Block diagram: the RealSense D435i feeds the Jetson over USB 3.0; the Jetson and Pixhawk exchange MAVLink over UART at 921600 baud; TF-Luna and optical flow feed the Pixhawk; the Pixhawk drives the ESC over DShot, which drives four motors; the battery feeds a power distribution board that sends raw 14.8 V to the ESC and filtered 5 V and 12 V to the electronics.</title>
+          <rect class="ar-group" x="8" y="14" width="226" height="456" />
+          <text class="ar-k ar-g" x="22" y="32">SENSOR FUSION · NO GNSS</text>
+          <text class="ar-t ar-g" x="121" y="206" text-anchor="middle">VIO + LIDAR + FLOW</text>
+          <text class="ar-t ar-g" x="121" y="224" text-anchor="middle">FUSED IN THE EKF</text>
+
+          <g class="ar-boxes">
+            {Object.entries(B).map(([k, b]) => <rect class={`ar-box ar-box--${k}`} pathLength="1" x={b.x} y={b.y} width={b.w} height={b.h} />)}
+            {motors.map((x) => <circle class="ar-box" pathLength="1" cx={x} cy="490" r="16" />)}
+          </g>
+
+          <g class="ar-wires">
+            <path class="ar-wire" pathLength="1" d="M220 84 H300" />
+            <path class="ar-wire" pathLength="1" d="M430 200 V300" />
+            <path class="ar-wire" pathLength="1" d="M470 300 V200" />
+            <path class="ar-wire" pathLength="1" d="M220 330 H300" />
+            <path class="ar-wire" pathLength="1" d="M220 410 H300" />
+            <path class="ar-wire" pathLength="1" d="M600 360 H680" />
+            {motors.map((x) => <path class="ar-wire" pathLength="1" d={`M${x} 400 V474`} />)}
+            <path class="ar-wire ar-wire--dirty" pathLength="1" d="M220 510 H300" />
+            <path class="ar-wire ar-wire--dirty" pathLength="1" d="M460 522 H650 V390 H680" />
+            <path class="ar-wire ar-wire--clean" pathLength="1" d="M380 480 V420" />
+            <path class="ar-wire ar-wire--clean" pathLength="1" d="M300 500 H262 V150 H300" />
+          </g>
+
+          <g class="ar-lbls">
+            <path class="ar-head" d="M292 79 L300 84 L292 89 M425 292 L430 300 L435 292 M465 208 L470 200 L475 208 M292 325 L300 330 L292 335 M292 405 L300 410 L292 415 M672 355 L680 360 L672 365" />
+            <path class="ar-head ar-head--dirty" d="M672 385 L680 390 L672 395 M292 505 L300 510 L292 515" />
+            <path class="ar-head ar-head--clean" d="M375 428 L380 420 L385 428 M292 145 L300 150 L292 155" />
+
+            <text class="ar-h" x="34" y="72">REALSENSE D435i</text><text class="ar-t" x="34" y="92">STEREO DEPTH + RGB + IMU</text><text class="ar-t" x="34" y="110">VISUAL-INERTIAL ODOMETRY</text>
+            <text class="ar-h" x="34" y="326">TF-LUNA LIDAR</text><text class="ar-t" x="34" y="346">ALTITUDE AGL · 0.2–8 M</text>
+            <text class="ar-h" x="34" y="414">OPTICAL FLOW</text><text class="ar-t" x="34" y="432">GROUND VELOCITY</text><text class="ar-t ar-sig" x="34" y="450">WIRED DIRECT · SAFETY NET</text>
+
+            <text class="ar-k" x="316" y="56">THE BRAIN</text><text class="ar-h" x="316" y="78">JETSON ORIN NANO</text>
+            <text class="ar-t" x="316" y="104">VIO · POSE XYZ</text><text class="ar-t" x="316" y="124">PATH PLANNING</text>
+            <text class="ar-t" x="316" y="144">YOLOV8 TARGET DETECTION</text><text class="ar-t" x="316" y="164">ROS 2 NODES</text>
+            <text class="ar-t ar-dim" x="316" y="188">WI-FI 6E · LOGS AFTER DOCKING</text>
+            <text class="ar-t" x="586" y="104" text-anchor="end">≤ 40 TOPS</text>
+
+            <text class="ar-t" x="422" y="244" text-anchor="end">POSE · SETPOINTS</text>
+            <text class="ar-t" x="478" y="244">TELEMETRY</text>
+            <text class="ar-h ar-sig" x="478" y="268">MAVLINK · UART 921600 BAUD · &lt; 10 MS</text>
+
+            <text class="ar-k" x="316" y="326">THE REFLEXES</text><text class="ar-h" x="316" y="348">PIXHAWK 6C MINI</text>
+            <text class="ar-t" x="316" y="372">EKF FUSION · FLOWHOLD FAILSAFE</text><text class="ar-t" x="316" y="392">400 HZ+ ATTITUDE + RATE LOOPS</text>
+            <text class="ar-t ar-dim" x="316" y="410">STM32H743</text>
+
+            <text class="ar-t" x="228" y="78">USB 3.0</text>
+            <text class="ar-t" x="608" y="352">DSHOT</text>
+
+            <text class="ar-h" x="694" y="346">4-IN-1 ESC</text><text class="ar-t" x="694" y="366">KO45 · 45 A</text><text class="ar-t" x="694" y="386">BLHELI 32</text>
+            {motors.map((x, i) => <text class="ar-t" x={x} y="494" text-anchor="middle">M{i + 1}</text>)}
+            <text class="ar-t" x="800" y="530" text-anchor="middle">4 × 2807 · 900KV</text>
+
+            <text class="ar-h" x="34" y="506">4S LIPO · 14.8 V</text><text class="ar-t" x="34" y="526">4200 MAH · LT4320</text>
+            <text class="ar-h" x="314" y="506">PDB + BECS</text><text class="ar-t" x="314" y="526">FILTERED SPLIT</text>
+            <text class="ar-t ar-sig" x="474" y="514">14.8 V RAW → ESC</text>
+            <text class="ar-t ar-clean" x="388" y="456">5 V</text>
+            <text class="ar-t ar-clean" x="256" y="262" text-anchor="middle" transform="rotate(-90 256 262)">5 / 12 V CLEAN</text>
+
+            <g class="ar-legend">
+              <line class="ar-wire" x1="680" y1="56" x2="712" y2="56" /><text class="ar-t" x="722" y="60">DATA / CONTROL</text>
+              <line class="ar-wire ar-wire--clean" x1="680" y1="80" x2="712" y2="80" /><text class="ar-t" x="722" y="84">CLEAN POWER · 5 V / 12 V</text>
+              <line class="ar-wire ar-wire--dirty" x1="680" y1="104" x2="712" y2="104" /><text class="ar-t" x="722" y="108">DIRTY POWER · 14.8 V RAW</text>
+              <text class="ar-t ar-dim" x="680" y="140">MAVLINK · DSHOT · ROS 2</text>
+              <text class="ar-t ar-dim" x="680" y="158">STANDARD PROTOCOLS, MODULAR UPGRADES</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="arch-cap">Fig. 03 · Data flow and power distribution, from the proposal’s architecture diagram.</figcaption>
+    </figure>
+  </div>
+</section>

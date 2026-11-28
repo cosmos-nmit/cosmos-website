@@ -1,0 +1,15 @@
+---
+/* Countdown to a competition. Digits tick visually each second; screen readers get a static
+   sentence (no per-second live region). Driven by src/scripts/competitions/countdown.ts. */
+interface Props { to: string; label: string; when: string }
+const { to, label, when } = Astro.props;
+const ms = +new Date(to) - Date.now();
+const d = Math.max(0, Math.floor(ms / 86400000));
+---
+<div class="cx-cd" role="group" aria-label={label} data-countdown={to}>
+  <div><b data-cd="d" aria-hidden="true">{String(d).padStart(3, '0')}</b><span aria-hidden="true">Days</span></div>
+  <div><b data-cd="h" aria-hidden="true">--</b><span aria-hidden="true">Hrs</span></div>
+  <div><b data-cd="m" aria-hidden="true">--</b><span aria-hidden="true">Min</span></div>
+  <div><b data-cd="s" aria-hidden="true">--</b><span aria-hidden="true">Sec</span></div>
+  <p class="sr-only" data-cd-sr>{when}</p>
+</div>

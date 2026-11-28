@@ -1,8 +1,46 @@
 ---
+/* Home: brand-led orbit hero, next-mission card, mission statement, current project, events,
+   SPROS/ISDC teaser, Mission Log, partners and the join/sponsor CTA. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getNextMission } from '@/lib/content';
-const nm = await getNextMission();
+import Hero from '@/components/home/Hero.astro';
+import Statement from '@/components/home/Statement.astro';
+import Highlights from '@/components/home/Highlights.astro';
+import SprosTeaser from '@/components/home/SprosTeaser.astro';
+import MissionLog from '@/components/home/MissionLog.astro';
+import Sponsors from '@/components/home/Sponsors.astro';
+import JoinCta from '@/components/home/JoinCta.astro';
+import { getSettings, getNextMission, getCompetition, getEvents, getPosts, getSponsors, getTeam, getHome } from '@/lib/content';
+import { drone } from '@/content/seed/drone';
+import { fmtRange } from '@/scripts/isdc/dates';
+import '@/styles/home.css';
+
+const [settings, next, isdc, events, posts, sponsors] = await Promise.all([
+  getSettings(), getNextMission(), getCompetition('isdc-2027'), getEvents(), getPosts(), getSponsors(),
+]);
+const home = await getHome();
+const members = settings.memberCount;
+const groups = (await getTeam()).groups.map((g) => g.name);
+const stats = [{ value: members, suffix: '+', label: 'Members' }, ...home.stats];
+const isdcDates = isdc ? fmtRange(isdc.startDate, isdc.endDate) : '1–2 Feb 2027';
 ---
-<BaseLayout>
-  <section class="section"><div class="wrap"><p class="label">Foundation check</p><h1 class="h2" data-reveal>Student engineers, building robots for other worlds.</h1><p class="lede">Next mission: {nm?.shortName}</p></div></section>
+<BaseLayout description={settings.description}>
+  {home.announcement?.enabled && home.announcement.text && (
+    <div class="announce">
+      <div class="wrap announce__in">
+        <i class="dot" aria-hidden="true"></i>
+        {home.announcement.href ? <a class="tlink" href={home.announcement.href}>{home.announcement.text} →</a> : <span>{home.announcement.text}</span>}
+      </div>
+    </div>
+  )}
+  <Hero tagline={settings.tagline} mission={next} home={home} />
+  <Statement members={members} groups={groups} note={home.statementNote} research={settings.research} />
+  <Highlights droneName={drone.name} mission={isdc?.shortName} stats={stats} events={events} />
+  {home.sections.spros && <SprosTeaser dates={isdcDates} venue={isdc?.venue} hashtags={settings.hashtags} />}
+  {home.sections.missionLog && <MissionLog posts={posts.slice(0, 3)} />}
+  {home.sections.sponsors && <Sponsors sponsors={sponsors} />}
+  {home.sections.join && <JoinCta />}
 </BaseLayout>
+
+<script>
+  import '@/scripts/home/hero';
+</script>

@@ -1,0 +1,19 @@
+# Rebuilds the site every night so scheduled Mission Log posts go live on their publish date.
+# Setup: in Vercel, create a Deploy Hook (Project → Settings → Git → Deploy Hooks),
+# then add it as the repository secret VERCEL_DEPLOY_HOOK (GitHub → Settings → Secrets → Actions).
+name: Nightly rebuild
+on:
+  schedule:
+    - cron: '35 18 * * *'   # 00:05 IST
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK secret not set; skipping."; exit 0; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild triggered."

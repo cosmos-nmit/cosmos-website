@@ -1,0 +1,127 @@
+---
+/* /competitions: every competition as a mission. The isNextMission one is pinned on top with its
+   countdown; below, a mission-log timeline whose hairline draws with scroll. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MissionEmblem from '@/components/competitions/MissionEmblem.astro';
+import Countdown from '@/components/competitions/Countdown.astro';
+import StatusPill from '@/components/competitions/StatusPill.astro';
+import { getCompetitions } from '@/lib/content';
+import { dateRange, stampDate, byDateDesc } from '@/components/competitions/util';
+import '@/styles/competitions.css';
+
+const all = (await getCompetitions()).slice().sort(byDateDesc);
+const next = all.find((c) => c.isNextMission) ?? all.find((c) => c.status !== 'completed');
+const showCountdown = !!next?.countdownTo && next.status !== 'completed' && +new Date(next.countdownTo) > Date.now();
+const counts = {
+  total: all.length,
+  completed: all.filter((c) => c.status === 'completed').length,
+  active: all.filter((c) => c.status !== 'completed').length,
+};
+const desc = 'Competitions Team COSMOS has entered, logged as missions: the next mission with its countdown, plus status and results for every entry.';
+const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Team COSMOS competitions',
+  itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/competitions/${c.slug}`, site).href, name: c.name })),
+};
+---
+<BaseLayout title="Competitions" description={desc} jsonLd={jsonLd}>
+  <header class="cx-hero wrap">
+    <p class="label">Competitions</p>
+    <div class="cx-hero__row">
+      <h1 class="cx-hero__h">Every competition is a mission.</h1>
+      <dl class="cx-hero__stats mono">
+        <div><dt>Logged</dt><dd>{String(counts.total).padStart(2, '0')}</dd></div>
+        <div><dt>Active</dt><dd>{String(counts.active).padStart(2, '0')}</dd></div>
+        <div><dt>Completed</dt><dd>{String(counts.completed).padStart(2, '0')}</dd></div>
+      </dl>
+    </div>
+    <p class="lede">A brief, a build, a launch window and a log. Here is where Team COSMOS is headed next, and the record of every mission we fly.</p>
+  </header>
+
+  {next && (
+    <section class="cx-sec wrap" aria-labelledby="cx-next-h">
+      <h2 class="cx-num"><span>001</span> / Next mission</h2>
+      <article class="cx-next">
+        <div class="cx-next__emblem" data-reveal>
+          <MissionEmblem comp={next} size={260} eager />
+          <p class="cx-next__call mono" aria-hidden="true">{next.shortName} · {stampDate(next.startDate)}</p>
+        </div>
+        <div class="cx-next__body">
+          <div class="cx-next__top">
+            <StatusPill status={next.status} note={next.statusNote} />
+          </div>
+          <h3 class="cx-next__h" id="cx-next-h"><span class="cx-next__short">{next.shortName}</span><span class="cx-next__name">{next.name}</span></h3>
+          {showCountdown && (
+            <Countdown
+              to={next.countdownTo!}
+              label={`Countdown to ${next.shortName}`}
+              when={`${next.shortName} begins ${dateRange(next)}${next.venue ? ` at ${next.venue}` : ''}.`}
+            />
+          )}
+          <dl class="cx-facts">
+            <div><dt>Dates</dt><dd><time datetime={next.startDate}>{dateRange(next)}</time></dd></div>
+            {next.venue && <div><dt>Venue</dt><dd>{next.venue}</dd></div>}
+            {next.vehicle && <div class="cx-facts__wide"><dt>Vehicle</dt><dd>{next.vehicle}</dd></div>}
+            {next.organiser && <div class="cx-facts__wide"><dt>Organiser</dt><dd>{next.url ? <a class="tlink" href={next.url} rel="noopener" target="_blank">{next.organiser}<span class="sr-only"> (opens in a new tab)</span> ↗</a> : next.organiser}</dd></div>}
+          </dl>
+          <p class="cx-next__sum">{next.summary}</p>
+          <div class="cx-next__ctas">
+            <a class="btn" href={`/competitions/${next.slug}`}>Mission dossier <i class="dot" aria-hidden="true"></i><span class="sr-only">: {next.name}</span></a>
+            {next.page && <a class="btn btn--ghost" href={next.page}>Explore the mission<span class="sr-only">: {next.shortName}</span></a>}
+          </div>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="cx-sec cx-sec--end wrap" aria-labelledby="cx-log-h">
+    <h2 class="cx-num" id="cx-log-h"><span>002</span> / Mission log</h2>
+    <div class="cx-log" data-cx-log>
+      <div class="cx-log__rail" aria-hidden="true"><span class="cx-log__fill" data-cx-fill></span></div>
+      <ol class="cx-log__list">
+        {all.map((c, i) => (
+          <li class:list={['cx-entry', `cx-entry--${c.status}`, c.slug === next?.slug && 'is-next']} data-cx-entry>
+            <span class="cx-entry__node" aria-hidden="true"></span>
+            <div class="cx-entry__when mono">
+              <span class="cx-entry__no">M{String(all.length - i).padStart(2, '0')}</span>
+              <time datetime={c.startDate}>{stampDate(c.startDate)}</time>
+            </div>
+            <article class="cx-entry__card" data-reveal>
+              <div class="cx-entry__top">
+                <StatusPill status={c.status} note={c.statusNote} />
+                {c.slug === next?.slug && <span class="cx-entry__flag mono">Next mission</span>}
+              </div>
+              <h3 class="cx-entry__h"><a href={c.page ?? `/competitions/${c.slug}`}><span class="cx-entry__short">{c.shortName}</span> {c.name}</a></h3>
+              <p class="cx-entry__meta mono">{[dateRange(c, 'short'), c.venue].filter(Boolean).join(' · ')}</p>
+              <p class="cx-entry__sum">{c.summary}</p>
+              <div class="cx-entry__results">
+                <p class="cx-entry__k mono">Results</p>
+                {c.results && c.results.length > 0 ? (
+                  <ul>{c.results.map((r) => <li>{r}</li>)}</ul>
+                ) : (
+                  <p class="cx-entry__pending">{c.status === 'completed' ? 'No results recorded.' : 'Pending. Logged here after the finals.'}</p>
+                )}
+              </div>
+              <span class="cx-entry__go mono" aria-hidden="true">{c.page ? 'Explore mission →' : 'Dossier →'}</span>
+            </article>
+          </li>
+        ))}
+        <li class="cx-entry cx-entry--origin" aria-label="Start of the mission log">
+          <span class="cx-entry__node" aria-hidden="true"></span>
+          <div class="cx-entry__when mono"><span class="cx-entry__no">M00</span><span>Log opened</span></div>
+          <div class="cx-origin">
+            <p class="cx-origin__t">{all.length === 1 ? 'One mission logged so far.' : `${all.length} missions logged.`}</p>
+            <p class="cx-origin__d">New competitions join this log as they are announced, and results are added once each mission is flown.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '@/scripts/competitions/countdown';
+  import '@/scripts/competitions/log';
+</script>

@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import CtaBand from '@/components/common/CtaBand.astro';
+import Avatar from '@/components/common/Avatar.astro';
+import { getSettings, getTeam, getNextMission, getEvents } from '@/lib/content';
+import '@/styles/pages.css';
+
+const [s, team, mission, events] = await Promise.all([getSettings(), getTeam(), getNextMission(), getEvents()]);
+const students = new Set([team.captain, team.vice, ...team.groups.flatMap((g) => g.members)].map((m) => m.name)).size;
+const past = events.filter((e) => !e.upcoming);
+
+/* What members learn, by subsystem. Unknown group names (added later in /admin) get a general line. */
+const LEARN: Record<string, string> = {
+  Mechanical: 'CAD, structures and hands-on fabrication.',
+  'UAV Design': 'Airframe design, flight testing and piloting.',
+  'Life Sciences': 'Science payloads, sensing and making sense of the data.',
+  'Electrical & Electronics': 'Sensors, wiring, communication links, power and integration testing.',
+  Software: 'Flight-control integration and the software that ties the vehicle together.',
+  'Sponsorship & Finance': 'Budgets, partner outreach and running a funded project.',
+  'Brand & Outreach': 'Content, video, social media and public engagement.',
+};
+---
+<BaseLayout title="About" description={s.description}>
+  <PageHero label="About · NMIT Space Robotics Society" title={s.tagline} lede={s.description} />
+
+  <section class="section" style="padding-top:var(--s-6)" aria-labelledby="story-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Our story</p>
+      <div class="split__body" data-reveal>
+        <h2 id="story-title" class="h2">A student team with a mission</h2>
+        <p class="big">COSMOS brings together students from across NMIT who would rather build space hardware than only read about it.</p>
+        <p>We design, build and fly space-robotics systems as a team, with every subsystem owned by students and guided by our faculty advisor. {mission && <>Our current mission is <a class="tlink" href={`/${mission.slug}`}>{mission.shortName}</a>: {mission.summary}</>}</p>
+        <p>Alongside the build we run events for the wider campus{past.length ? `, ${past.length} of them in 2026,` : ''} and share our engineering through research and outreach.</p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:var(--s-7)">
+      <ul class="stats" role="list">
+        <li data-reveal><b data-count={s.memberCount} data-suf="+">{s.memberCount}+</b><span>Student members</span></li>
+        <li data-reveal><b data-count={team.groups.length}>{team.groups.length}</b><span>Subsystem groups</span></li>
+        <li data-reveal><b data-count={past.length}>{past.length}</b><span>Events in 2026</span></li>
+        <li data-reveal><b>IEEE</b><span>Published research</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="vision-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Vision</p>
+      <div class="split__body" data-reveal>
+        <h2 id="vision-title" class="h2">Robots for other worlds, built here</h2>
+        <p class="big">We want students in Bengaluru to learn space robotics the way engineers practise it: by designing, testing, failing and flying.</p>
+        <p>Competitions give us hard requirements and real deadlines. Events and outreach let us bring others along, from first-year students to school classrooms.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="learn-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">What members learn</p>
+        <h2 id="learn-title" class="h2">Skills you build on the team</h2>
+        <p class="lede">Each member works in a subsystem, and everyone learns how a complex vehicle comes together.</p>
+      </div>
+      <ul class="flist" role="list">
+        {team.groups.map((g) => (
+          <li data-reveal><h3>{g.name}</h3><p>{LEARN[g.name] ?? `Hands-on work in ${g.name.toLowerCase()}, alongside the rest of the team.`}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="advisor-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Faculty advisor</p>
+      <div class="split__body">
+        <h2 id="advisor-title" class="sr-only">Faculty advisor</h2>
+        <div class="person" data-reveal>
+          <Avatar name={team.advisor.name} photo={team.advisor.photo} size={96} />
+          <div>
+            <h3>{team.advisor.name}</h3>
+            <p>{team.advisor.role}</p>
+            {team.advisor.linkedin && <p><a class="tlink" href={team.advisor.linkedin} rel="noopener">LinkedIn<span class="sr-only"> profile of {team.advisor.name}</span></a></p>}
+          </div>
+        </div>
+        <p style="margin-top:var(--s-5)"><a class="tlink" href="/team">Meet the whole crew →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Go further</p>
+      <div class="split__body">
+        <h2 id="more-title" class="h2">Read more</h2>
+        <ul class="links" role="list">
+          {mission && <li><a href={`/${mission.slug}`}>{mission.shortName} mission <span>Competition</span></a></li>}
+          <li><a href={s.research} rel="noopener">IEEE paper <span>doi.org</span></a></li>
+          <li><a href="/research">Research at COSMOS <span>Publications</span></a></li>
+          <li><a href="/events">Events <span>Timeline</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Build with us" text="Recruitment runs through interviews, a technical quiz and a discussion." primary={{ href: '/join', label: 'Join COSMOS' }} secondary={{ href: '/sponsors', label: 'Sponsor the team' }} />
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import ContactForm from '@/components/join/ContactForm.astro';
+import { getSettings, getTeam } from '@/lib/content';
+import '@/styles/pages.css';
+
+const [s, team] = await Promise.all([getSettings(), getTeam()]);
+const ig = s.instagram.match(/instagram\.com\/([^/?#]+)/)?.[1];
+---
+<BaseLayout title="Join & contact" description="Join Team COSMOS, sponsor our ISDC'27 campaign, or get in touch for media and outreach. Recruitment runs through interviews, a technical quiz and a discussion.">
+  <PageHero label="Join · Contact" title="Join the mission" lede="We recruit NMIT students who want to design, build and fly real space-robotics hardware. Sponsors, media and schools: this is the place to reach us too." />
+
+  <section class="section" style="padding-top:var(--s-6)" aria-labelledby="rec-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Recruitment</p>
+      <div class="split__body">
+        <h2 id="rec-title" class="h2">How recruitment works</h2>
+        <p>Recruitment has three parts, so we can get to know how you think as well as what you know. Follow our channels for the next intake, or write to us below.</p>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:var(--s-6)">
+      <ol class="flist" role="list">
+        <li data-reveal><h3>Interviews</h3><p>A conversation about you, your interests and the subsystem you'd like to work on.</p></li>
+        <li data-reveal><h3>Technical quiz</h3><p>A short quiz on technical fundamentals.</p></li>
+        <li data-reveal><h3>Discussion</h3><p>A discussion with the team, so we can see how you reason and work with others.</p></li>
+      </ol>
+      <p class="note subs">Teams you can join: {team.groups.map((g) => g.name).join(' · ')}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="contact-title">
+    <div class="wrap grid12 contact">
+      <div class="contact__side">
+        <p class="label">Contact</p>
+        <h2 id="contact-title" class="h2">Write to us</h2>
+        <p class="lede">Joining, sponsoring, a media request or something else: the form reaches the whole team.</p>
+        <ul class="links" role="list">
+          <li><a href={`mailto:${s.email}`}>{s.email} <span>Email</span></a></li>
+          <li><a href={s.instagram} rel="noopener">Instagram <span>{ig ? `@${ig}` : 'Profile'}</span></a></li>
+          <li><a href={s.linkedin} rel="noopener">LinkedIn <span>Company page</span></a></li>
+        </ul>
+        <p class="note">{s.hashtags.join(' ')}</p>
+      </div>
+      <div class="contact__form">
+        <ContactForm email={s.email} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .subs { margin-top: var(--s-5); }
+  .contact { row-gap: var(--s-7); }
+  .contact__side { grid-column: 1 / 6; display: grid; gap: var(--s-5); align-content: start; }
+  .contact__side .lede { margin: 0; }
+  .contact__side .links a { font-size: var(--fs-base); word-break: break-word; }
+  .contact__form { grid-column: 7 / -1; }
+  @media (max-width: 899px) { .contact__side, .contact__form { grid-column: 1 / -1; } }
+</style>

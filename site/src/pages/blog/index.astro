@@ -1,0 +1,111 @@
+---
+/* /blog: the Mission Log. Featured transmission, build-timeline scrubber, channel filter + search,
+   card grid with "Load more", and press mentions. Everything renders server-side; filtering is a
+   progressive enhancement (src/scripts/blog/listing.ts + scrubber.ts). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FeaturedPost from '@/components/blog/FeaturedPost.astro';
+import BuildScrubber from '@/components/blog/BuildScrubber.astro';
+import ChannelFilter from '@/components/blog/ChannelFilter.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import PressList from '@/components/blog/PressList.astro';
+import { getPosts, getPress, getSettings } from '@/lib/content';
+import { logNumbers, stamp, coverSrc, phaseFor, pad2, TOTAL_WEEKS } from '@/components/blog/util';
+import { drone } from '@/content/seed/drone';
+import '@/styles/blog.css';
+
+const [posts, press, settings] = await Promise.all([getPosts(), getPress(), getSettings()]);
+const logs = logNumbers(posts);
+const featured = posts.find((p) => p.featured) ?? posts[0];
+const PAGE = 6;
+let n = 0;
+const grid = posts.map((p) => {
+  const isFeat = p.slug === featured?.slug;
+  const more = !isFeat && n++ >= PAGE;
+  return { p, isFeat, more };
+});
+const data = posts.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  excerpt: p.excerpt,
+  week: p.buildWeek ?? null,
+  stamp: stamp(p, logs.get(p.slug)!),
+  tags: p.tags,
+  cover: coverSrc(p.cover, 800),
+  phase: p.buildWeek ? phaseFor(p.buildWeek)?.name ?? '' : '',
+}));
+const onTimeline = posts.filter((p) => p.buildWeek).length;
+
+const desc = 'The Team COSMOS Mission Log: build notes, event recaps and research from the NMIT Space Robotics Society, logged against our 21-week ISDC 2027 build.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Team COSMOS · Mission Log',
+  description: desc,
+  url: new URL('/blog', Astro.site ?? 'https://cosmos-nmit.vercel.app').href,
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.publishedAt, url: new URL(`/blog/${p.slug}`, Astro.site ?? 'https://cosmos-nmit.vercel.app').href })),
+};
+---
+<BaseLayout title="Mission Log" description={desc} jsonLd={jsonLd}>
+  <script is:inline>document.documentElement.classList.add('ml-js')</script>
+
+  <header class="ml-hero wrap">
+    <p class="label">Transmissions from the build</p>
+    <div class="ml-hero__row">
+      <h1 class="ml-hero__h">Mission Log</h1>
+      <dl class="ml-hero__stats mono">
+        <div><dt>Logs</dt><dd>{pad2(posts.length)}</dd></div>
+        <div><dt>On timeline</dt><dd>{pad2(onTimeline)}</dd></div>
+        <div><dt>Build week</dt><dd>{pad2(drone.currentWeek)}<span>/{TOTAL_WEEKS}</span></dd></div>
+      </dl>
+    </div>
+    <p class="lede">Build notes, event recaps and research from Team COSMOS, each one logged against the 21-week build of our ISDC'27 drone.</p>
+  </header>
+
+  {featured && (
+    <section class="ml-sec wrap" aria-labelledby="ml-s1">
+      <h2 class="ml-num" id="ml-s1"><span>001</span> / Featured transmission</h2>
+      <FeaturedPost post={featured} logNo={logs.get(featured.slug)!} />
+    </section>
+  )}
+
+  <section class="ml-sec wrap" aria-labelledby="ml-s2">
+    <h2 class="ml-num" id="ml-s2"><span>002</span> / Build timeline</h2>
+    <BuildScrubber posts={posts} />
+  </section>
+
+  <section class="ml-sec wrap" aria-labelledby="ml-s3" id="transmissions">
+    <h2 class="ml-num" id="ml-s3"><span>003</span> / All transmissions</h2>
+    <div class="ml-browse">
+      <ChannelFilter posts={posts} />
+      <div class="ml-results">
+        <div class="ml-status">
+          <p class="mono" aria-live="polite" data-ml-status>{posts.length} transmissions</p>
+          <button class="ml-clear mono" type="button" data-ml-week-chip hidden></button>
+          <button class="ml-clear ml-clear--all mono" type="button" data-ml-clear hidden>Clear filters</button>
+        </div>
+        <div class="ml-grid" data-ml-grid>
+          {grid.map(({ p, isFeat, more }) => <PostCard post={p} logNo={logs.get(p.slug)!} featured={isFeat} more={more} />)}
+        </div>
+        <div class="ml-empty" data-ml-empty hidden>
+          <p class="ml-empty__t">No transmissions on this frequency.</p>
+          <p class="mono">Try another channel or search term.</p>
+          <button class="btn btn--ghost" type="button" data-ml-clear>Show all transmissions</button>
+        </div>
+        <div class="ml-more">
+          <button class="btn btn--ghost" type="button" data-ml-more hidden>Load more <i class="dot" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-sec ml-sec--end wrap" aria-labelledby="ml-s4">
+    <h2 class="ml-num" id="ml-s4"><span>004</span> / COSMOS in the press</h2>
+    <PressList press={press} email={settings.email} />
+  </section>
+
+  <script type="application/json" data-ml-posts set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</BaseLayout>
+
+<script>
+  import '@/scripts/blog/listing';
+</script>

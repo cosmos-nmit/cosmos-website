@@ -1,18 +1,10 @@
 ---
 /* Site header: brand, primary nav, theme toggle, mobile menu. Current page gets aria-current. */
+import { getSettings } from '@/lib/content';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-export const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/team', label: 'Team' },
-  { href: '/isdc-2027', label: "ISDC'27" },
-  { href: '/competitions', label: 'Competitions' },
-  { href: '/events', label: 'Events' },
-  { href: '/blog', label: 'Mission Log' },
-  { href: '/gallery', label: 'Gallery' },
-  { href: '/sponsors', label: 'Sponsors' },
-  { href: '/join', label: 'Join' },
-];
+/* Menu items are edited in /admin → Site settings → Navigation. */
+const NAV = (await getSettings()).nav;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 ---
 <header class="hdr">
@@ -20,7 +12,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     <a class="brand" href="/"><img src="/media/brand/cosmos-logo-256.png" alt="" width="34" height="34"><span>COSMOS</span><span class="sr-only">, home</span></a>
     <nav class="nav" id="nav" aria-label="Primary">
       <ul>
-        {NAV.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        {NAV.map((n) => <li><a href={n.href} aria-current={!isExternal(n.href) && isCurrent(n.href) ? 'page' : undefined} {...(isExternal(n.href) ? { rel: 'noopener', target: '_blank' } : {})}>{n.label}</a></li>)}
       </ul>
     </nav>
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">

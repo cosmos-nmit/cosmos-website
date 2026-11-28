@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/common/PageHero.astro';
+import { getSettings } from '@/lib/content';
+import '@/styles/pages.css';
+
+const s = await getSettings();
+const DOI = '10.1109/ICDSNS65743.2025.11168561';
+const doiUrl = s.research || `https://doi.org/${DOI}`;
+const doi = doiUrl.replace(/^https?:\/\/(dx\.)?doi\.org\//, '') || DOI;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ScholarlyArticle',
+  identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: doi },
+  url: doiUrl, publisher: { '@type': 'Organization', name: 'IEEE' },
+  isPartOf: { '@type': 'PublicationEvent', name: 'IEEE ICDSNS 2025' },
+};
+---
+<BaseLayout title="Research" description="Research by Team COSMOS, including our IEEE ICDSNS 2025 publication." jsonLd={jsonLd}>
+  <PageHero label="Research · Publications" title="Research" lede="Building hardware raises questions worth writing up. Here is our published work." />
+
+  <section class="section" style="padding-top:var(--s-6)" aria-labelledby="pubs-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Publications</p>
+      <div class="split__body">
+        <h2 id="pubs-title" class="sr-only">Publications</h2>
+        <article class="cite" aria-labelledby="cite-venue" data-reveal>
+          <div class="cite__top">
+            <span class="cite__k">Conference paper · 2025</span>
+            <span class="cite__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-opacity=".4"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-20 20 20)" stroke="currentColor" stroke-opacity=".3"/><circle cx="35" cy="15" r="2.2" class="cite__dot"/></svg>
+            </span>
+          </div>
+          <h3 id="cite-venue" class="cite__venue">IEEE ICDSNS 2025</h3>
+          <dl class="cite__meta">
+            <div><dt>Publisher</dt><dd>IEEE</dd></div>
+            <div><dt>DOI</dt><dd><a class="tlink" href={doiUrl} rel="noopener">{doi}</a></dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" href={doiUrl} rel="noopener">Open the paper via DOI <span class="dot" aria-hidden="true"></span></a>
+          </div>
+          <p class="note cite__note">The full citation (title, authors and abstract) will be added from /admin.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="collab-title">
+    <div class="wrap grid12 split">
+      <p class="label split__label">Collaborate</p>
+      <div class="split__body">
+        <h2 id="collab-title" class="h2">Working on something related?</h2>
+        <p>We're happy to hear from researchers, labs and industry teams interested in space robotics and aerial systems.</p>
+        <div class="btn-row"><a class="btn btn--ghost" href="/join">Contact the team</a><a class="tlink" href="/about">About COSMOS</a></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cite { border: 1px solid var(--line-strong); background: var(--surface); padding: clamp(24px, 4vw, 48px); display: grid; gap: var(--s-5); }
+  .cite__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
+  .cite__k { font: 400 var(--fs-xs) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .cite__mark { width: 40px; height: 40px; color: var(--ink); }
+  .cite__dot { fill: var(--signal); }
+  .cite__venue { font-size: var(--fs-2xl); font-weight: 300; letter-spacing: -.03em; }
+  .cite__meta { margin: 0; border-top: 1px solid var(--line); font: 400 var(--fs-sm) var(--f-mono); }
+  .cite__meta div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .cite__meta dt { color: var(--ink-2); text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: .08em; }
+  .cite__meta dd { margin: 0; word-break: break-all; }
+  .cite__note { margin: 0; }
+</style>

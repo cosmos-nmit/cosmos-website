@@ -1,0 +1,133 @@
+---
+/* /competitions/[slug]: mission dossier. Hero facts, write-up, results, organiser link,
+   photo strip from the linked gallery album, and Event JSON-LD. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MissionEmblem from '@/components/competitions/MissionEmblem.astro';
+import Countdown from '@/components/competitions/Countdown.astro';
+import StatusPill from '@/components/competitions/StatusPill.astro';
+import { getCompetitions, getCompetition, getGalleryItems, getAlbums, imgUrl, imgSrcset } from '@/lib/content';
+import { renderPortableText } from '@/lib/portableText';
+import type { Competition } from '@/lib/types';
+import { dateRange, STATUS_LABEL, byDateDesc } from '@/components/competitions/util';
+import '@/styles/competitions.css';
+
+export async function getStaticPaths() {
+  const all = await getCompetitions();
+  return all.map((c) => ({ params: { slug: c.slug }, props: { slug: c.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const all = (await getCompetitions()).slice().sort(byDateDesc);
+const c = ((await getCompetition(slug)) ?? all.find((x) => x.slug === slug)) as Competition;
+const html = c.body?.length ? renderPortableText(c.body) : '';
+const photos = c.albumSlug ? (await getGalleryItems()).filter((g) => g.album === c.albumSlug && g.type === 'photo').slice(0, 8) : [];
+const album = c.albumSlug ? (await getAlbums()).find((a) => a.slug === c.albumSlug) : undefined;
+const showCountdown = !!c.countdownTo && c.status !== 'completed' && +new Date(c.countdownTo) > Date.now();
+const idx = all.findIndex((x) => x.slug === c.slug);
+const others = all.filter((x) => x.slug !== c.slug);
+
+const site = Astro.site ?? new URL('https://cosmos-nmit.vercel.app');
+const url = new URL(`/competitions/${c.slug}`, site).href;
+const ogImage = c.patch ? imgUrl(c.patch, 1200) : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: c.name,
+  alternateName: c.shortName,
+  description: c.summary,
+  startDate: c.countdownTo ?? c.startDate,
+  ...(c.endDate ? { endDate: c.endDate } : {}),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  ...(c.venue ? { location: { '@type': 'Place', name: c.venue, address: { '@type': 'PostalAddress', streetAddress: c.venue, addressCountry: 'IN' } } } : {}),
+  ...(c.organiser ? { organizer: { '@type': 'Organization', name: c.organiser, ...(c.url ? { url: c.url } : {}) } } : {}),
+  ...(ogImage ? { image: [new URL(ogImage, site).href] } : {}),
+  url,
+  performer: { '@type': 'Organization', name: 'Team COSMOS', url: site.href },
+};
+---
+<BaseLayout title={`${c.shortName}: ${c.name}`} description={c.summary} image={ogImage} jsonLd={jsonLd}>
+  <header class="cx-dhero wrap">
+    <a class="cx-back mono" href="/competitions"><span aria-hidden="true">←</span> All missions</a>
+    <div class="cx-dhero__grid">
+      <div class="cx-dhero__text">
+        <p class="cx-dhero__k mono">Mission {String(all.length - idx).padStart(2, '0')} · Dossier</p>
+        <h1 class="cx-dhero__h"><span class="cx-next__short">{c.shortName}</span><span class="cx-next__name">{c.name}</span></h1>
+        <div class="cx-dhero__pill"><StatusPill status={c.status} note={c.statusNote} /></div>
+        <p class="lede">{c.summary}</p>
+      </div>
+      <div class="cx-dhero__emblem"><MissionEmblem comp={c} size={240} eager /></div>
+    </div>
+    <dl class="cx-facts cx-facts--hero">
+      <div><dt>Dates</dt><dd><time datetime={c.startDate}>{dateRange(c)}</time></dd></div>
+      {c.venue && <div><dt>Venue</dt><dd>{c.venue}</dd></div>}
+      <div><dt>Status</dt><dd>{STATUS_LABEL[c.status]}{c.statusNote && ` · ${c.statusNote}`}</dd></div>
+      {c.vehicle && <div class="cx-facts__wide"><dt>Vehicle</dt><dd>{c.vehicle}</dd></div>}
+      {c.organiser && <div><dt>Organiser</dt><dd>{c.organiser}</dd></div>}
+    </dl>
+    {showCountdown && (
+      <div class="cx-dhero__cd">
+        <p class="cx-dhero__k mono">T-minus</p>
+        <Countdown to={c.countdownTo!} label={`Countdown to ${c.shortName}`} when={`${c.shortName} begins ${dateRange(c)}${c.venue ? ` at ${c.venue}` : ''}.`} />
+      </div>
+    )}
+  </header>
+
+  <div class="cx-dbody wrap">
+    <section class="cx-dsec" aria-labelledby="cx-brief-h">
+      <h2 class="cx-num" id="cx-brief-h"><span>001</span> / Mission brief</h2>
+      {html ? <div class="prose-cosmos" set:html={html} /> : <p class="prose-cosmos">{c.summary}</p>}
+    </section>
+
+    <section class="cx-dsec" aria-labelledby="cx-res-h">
+      <h2 class="cx-num" id="cx-res-h"><span>002</span> / Results</h2>
+      {c.results && c.results.length > 0 ? (
+        <ol class="cx-results">
+          {c.results.map((r, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{r}</li>)}
+        </ol>
+      ) : (
+        <p class="cx-pending">
+          <span class="cx-pending__ic" aria-hidden="true"></span>
+          {c.status === 'completed' ? 'No results recorded for this mission.' : `Results pending. They will be logged here after ${c.shortName} is flown.`}
+        </p>
+      )}
+    </section>
+
+    {photos.length > 0 && (
+      <section class="cx-dsec" aria-labelledby="cx-ph-h">
+        <h2 class="cx-num" id="cx-ph-h"><span>003</span> / Photos</h2>
+        <ul class="cx-strip">
+          {photos.map((p) => (
+            <li>
+              <a href={`/gallery?album=${encodeURIComponent(c.albumSlug!)}`}>
+                <img src={imgUrl(p, 800)} srcset={imgSrcset(p)} sizes="(min-width: 900px) 320px, 70vw" alt={p.alt || p.caption || ''} width={p.w} height={p.h} loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="tlink mono cx-strip__all" href={`/gallery?album=${encodeURIComponent(c.albumSlug!)}`}>Open the {album?.title ?? 'album'} in the gallery →</a>
+      </section>
+    )}
+
+    {(c.url || c.organiser) && (
+      <section class="cx-dsec cx-org" aria-labelledby="cx-org-h">
+        <h2 class="cx-num" id="cx-org-h"><span>{photos.length > 0 ? '004' : '003'}</span> / Organiser</h2>
+        <div class="cx-org__row">
+          <p class="cx-org__name">{c.organiser ?? c.shortName}</p>
+          {c.url && <a class="btn btn--ghost" href={c.url} rel="noopener" target="_blank">Official {c.shortName} site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <nav class="cx-sec cx-sec--end wrap" aria-label="Other missions">
+    <div class="cx-pn">
+      <a href="/competitions"><span class="mono">← Mission log</span><strong>{others.length ? `${others.length} other ${others.length === 1 ? 'mission' : 'missions'}` : 'All missions'}</strong></a>
+      {c.page && <a class="is-next" href={c.page}><span class="mono">Explore the mission →</span><strong>Inside {c.shortName}</strong></a>}
+    </div>
+  </nav>
+</BaseLayout>
+
+<script>
+  import '@/scripts/competitions/countdown';
+</script>

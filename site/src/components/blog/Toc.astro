@@ -1,0 +1,25 @@
+---
+/* Table of contents from toc(body): sticky on desktop, collapsible <details> on mobile.
+   article.ts highlights the section in view and closes it on small screens. */
+import type { TocItem } from '@/lib/portableText';
+
+interface Props { items: TocItem[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <nav class="ml-toc" aria-label="On this page">
+    <details class="ml-toc__d" open data-toc>
+      <summary class="ml-toc__sum mono">
+        <span>Contents</span><span class="ml-toc__n">{String(items.length).padStart(2, '0')}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+      </summary>
+      <ol class="ml-toc__list">
+        {items.map((it, i) => (
+          <li class:list={[it.level === 3 && 'is-sub']}>
+            <a href={`#${it.id}`} data-toc-link={it.id}><span class="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{it.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </nav>
+)}
