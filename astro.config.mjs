@@ -11,7 +11,9 @@ import { loadEnv } from 'vite';
 const env = { ...loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), ''), ...process.env };
 // Accept the names Sanity's Vercel integration creates (NEXT_PUBLIC_*, SANITY_STUDIO_*, SANITY_API_*) as well as ours.
 // Values pasted into dashboards often carry spaces or quotes; Sanity rejects a project ID with either.
+/** @param {unknown} v */
 const clean = (v) => (v == null ? '' : String(v).trim().replace(/^['"]|['"]$/g, '').trim());
+/** @param {...string} keys */
 const pick = (...keys) => keys.map((k) => clean(env[k])).find(Boolean);
 const projectId = pick('PUBLIC_SANITY_PROJECT_ID', 'SANITY_STUDIO_PROJECT_ID', 'NEXT_PUBLIC_SANITY_PROJECT_ID', 'SANITY_API_PROJECT_ID');
 const dataset = pick('PUBLIC_SANITY_DATASET', 'SANITY_STUDIO_DATASET', 'NEXT_PUBLIC_SANITY_DATASET', 'SANITY_API_DATASET') || 'production';

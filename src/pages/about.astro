@@ -7,7 +7,6 @@ import { getSettings, getTeam, getNextMission, getEvents } from '@/lib/content';
 import '@/styles/pages.css';
 
 const [s, team, mission, events] = await Promise.all([getSettings(), getTeam(), getNextMission(), getEvents()]);
-const students = new Set([team.captain, team.vice, ...team.groups.flatMap((g) => g.members)].map((m) => m.name)).size;
 const past = events.filter((e) => !e.upcoming);
 
 /* What members learn, by subsystem. Unknown group names (added later in /admin) get a general line. */
